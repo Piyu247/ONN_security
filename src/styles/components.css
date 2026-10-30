@@ -584,25 +584,26 @@
    Phase 5: Typography, Spacing and Minimalist UI Refinements
    ========================================================================== */
 
-/* Eyebrows / Section Subheads: Significantly larger, bolder, more prominent */
+/* Eyebrows / Section Subheads: Sized equal to the section h2 heading */
 .eyebrow {
-  font-size: clamp(16px, 1.35vw, 20px) !important;
-  font-weight: 800 !important;
-  letter-spacing: 2.5px !important;
+  font-family: 'Manrope', Arial, sans-serif !important;
+  font-size: clamp(32px, 3.8vw, 44px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
   text-transform: uppercase;
   color: var(--red) !important;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
-  line-height: 1.3;
+  line-height: 1.15;
 }
 
 .eyebrow span {
   display: inline-block;
-  width: 32px;
-  height: 3.5px;
+  width: 36px;
+  height: 4px;
   background: var(--red);
-  margin-right: 14px;
+  margin-right: 16px;
   flex-shrink: 0;
 }
 
