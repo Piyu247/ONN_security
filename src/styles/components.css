@@ -633,34 +633,45 @@
     text-align: left !important;
   }
 
-  /* Minimalist, semi-translucent metric containers that do not block the map */
+  /* Completely remove individual statistic cards on mobile:
+     No white boxes, no card borders, no backgrounds, no box shadows.
+     All 6 metrics integrate seamlessly over the India map. */
   .stat-group {
-    background: rgba(255, 255, 255, 0.82) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(200, 212, 220, 0.75) !important;
-    border-radius: 6px !important;
-    padding: 10px 12px !important;
-    box-shadow: 0 4px 14px rgba(13, 34, 51, 0.05) !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 4px 6px !important;
+    box-shadow: none !important;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
 
   .stat-label {
-    font-size: 10px !important;
-    letter-spacing: 1.2px !important;
-    font-weight: 700 !important;
+    font-size: 11px !important;
+    letter-spacing: 1.4px !important;
+    font-weight: 800 !important;
     margin-bottom: 2px !important;
     color: var(--navy) !important;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
   }
 
   .stat-value {
-    font-size: clamp(20px, 5.2vw, 26px) !important;
-    font-weight: 700 !important;
+    font-size: clamp(22px, 5.8vw, 28px) !important;
+    font-weight: 800 !important;
     letter-spacing: -0.6px !important;
     line-height: 1.15 !important;
+    color: var(--red) !important;
     margin-bottom: 0 !important;
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
+  }
+
+  .stat-value .stat-unconfirmed {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0px !important;
   }
 
   .stat-note {
@@ -1150,16 +1161,20 @@
   }
 
   .stat-group {
-    padding: 8px 10px !important;
+    padding: 2px 4px !important;
   }
 
   .stat-label {
-    font-size: 9px !important;
+    font-size: 9.5px !important;
     letter-spacing: 0.8px !important;
   }
 
   .stat-value {
-    font-size: 18px !important;
+    font-size: 19px !important;
+  }
+
+  .stat-value .stat-unconfirmed {
+    font-size: 11.5px !important;
   }
 
   .facts-notice {
@@ -1177,11 +1192,11 @@
 
 @media (max-width: 340px) {
   .stat-value {
-    font-size: 16px !important;
+    font-size: 17px !important;
   }
 
   .stat-group {
-    padding: 6px 8px !important;
+    padding: 2px 2px !important;
   }
 }
 
