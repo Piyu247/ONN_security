@@ -23,10 +23,19 @@ export const companyFacts = {
  * When `showDemoFigures` is true (development review), sample numbers animate with scroll progress.
  * In production or when false, "Figures to be confirmed" is shown in place of numeric values.
  */
+/**
+ * Group Facts and Figures Configuration:
+ * Allows previewing the smooth counting animation and numbers during design/development review,
+ * or when VITE_SHOW_DEMO_FACTS=true is explicitly set in .env / build flags.
+ * In a production build, `isConfirmed` governs whether individual approved figures are shown.
+ * When demo figures are enabled, an explicit disclosure badge is rendered.
+ */
+const isDev = typeof import.meta !== 'undefined' && import.meta.env && Boolean(import.meta.env.DEV);
+const envShowDemo = typeof import.meta !== 'undefined' && import.meta.env && (import.meta.env.VITE_SHOW_DEMO_FACTS === 'true' || import.meta.env.VITE_SHOW_DEMO_FACTS === true);
+
 export const groupFactsConfig = {
-  // Respect import.meta.env.DEV: true during `npm run dev` for client review of animations,
-  // strictly false in production builds unless overridden or until figures are officially confirmed.
-  showDemoFigures: typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.DEV ? true : false,
+  // Enabled in dev mode or with explicit VITE_SHOW_DEMO_FACTS=true flag
+  showDemoFigures: isDev || envShowDemo,
   disclaimerText: "Official group figures to be confirmed by ONN Security. Map dots provide an illustrative visual effect only and do not indicate confirmed branches or service coverage."
 };
 

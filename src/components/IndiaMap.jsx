@@ -7,6 +7,7 @@ export default function IndiaMap({ scrollProgress = 0, className = '' }) {
     <div className={`india-map-container ${className}`}>
       <svg
         viewBox="0 0 612 696"
+        preserveAspectRatio="xMidYMid meet"
         className="india-map-svg"
         aria-label="Vector map of India"
         role="img"

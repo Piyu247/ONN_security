@@ -144,7 +144,7 @@ export default function GroupFactsSection() {
           <div className="facts-footer-row">
             <div className="facts-notice">
               <span className="notice-badge">
-                {groupFactsConfig.showDemoFigures ? 'DEMO BENCHMARKS' : 'DATA DISCLOSURE'}
+                {groupFactsConfig.showDemoFigures ? 'ILLUSTRATIVE DEMO DATA — NOT VERIFIED COMPANY FIGURES' : 'DATA DISCLOSURE'}
               </span>
               <p>{groupFactsConfig.disclaimerText}</p>
             </div>
