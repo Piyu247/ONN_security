@@ -1,5 +1,0 @@
-{
-  "buildCommand": "VITE_SHOW_DEMO_FACTS=true npm run build",
-  "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}

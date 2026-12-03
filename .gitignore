@@ -1,10 +1,9 @@
 .DS_Store
 Thumbs.db
-node_modules/
-dist/
 .env
 .env.*
 !.env.example
 cookies.txt
-php_build/
+data/*.log
+uploads/*
 docs/

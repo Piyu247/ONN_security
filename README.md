@@ -1,40 +1,80 @@
-# ONN Security — team handoff
+# ONN Security — Native PHP Website
 
-Editable snapshot of published version 9, 29 October 2026.
-Source commit: 05b254a3db3e87f8db0d752b46cf23c388ddefdd
-Live demo: https://onn-security-concept-atharv.chirpy-bud-4058.chatgpt.site
+This is the standalone, production-ready PHP adaptation of the ONN Security website, migrated from the React + Vite SPA reference.
 
-## Run locally
-Extract the ZIP, open this folder in your editor (including Antigravity), then run:
+## Architecture
 
-```sh
-python3 -m http.server 8000 --directory dist
+- **Server Environment:** PHP 8.1+ (Apache or Nginx)
+- **Zero Runtime Node.js / Vite Dependency:** Rendered completely server-side.
+- **Client-Side Behavior:** Modern vanilla JavaScript replacing React state, hooks, and routers.
+- **Routing:** Preserves all 9 legacy `.html` URLs via Apache `.htaccess` or Nginx rewrites:
+  - `/index.html` → `index.php`
+  - `/services.html` → `services.php`
+  - `/industries.html` → 301 Permanent Redirect to `/services.html#environments`
+  - `/products.html` → `products.php`
+  - `/careers.html` → `careers.php`
+  - `/recruitment.html` → `recruitment.php`
+  - `/about.html` → `about.php`
+  - `/contact.html` → `contact.php`
+  - `/policies.html` → `policies.php`
+
+## Directory Structure
+
+```text
+php_build/
+├── index.php                      # Homepage with Hero, India Map & Solutions
+├── services.php                   # Services Hub with Filter & 6 Environments
+├── industries.php                 # 301 redirect to services.html#environments
+├── products.php                   # Product Catalogue (CCTV, Access, Fire)
+├── careers.php                    # Allied Universal-inspired Careers Hub (Phases 6.1-6.6)
+├── recruitment.php                # 3-step Application Wizard (?role=X support)
+├── about.php                      # About ONN & Operating Philosophy
+├── contact.php                    # Contact Cards & Validated Enquiry Form
+├── policies.php                   # Policies & Demo Disclosure
+├── .htaccess                      # Apache rewrite rules & security headers
+├── nginx.conf.sample              # Nginx server configuration template
+├── config/
+│   ├── app.php                    # Core environment constants & helpers
+│   ├── company.php                # Company profile, stats & sample roles
+│   ├── services.php               # Service categories & environment data
+│   └── careers.php                # Categories, stories, tracks, steps & FAQs
+├── includes/
+│   ├── header.php                 # HTML <head>, meta tags & styles
+│   ├── navbar.php                 # Header navigation & mega-dropdown
+│   ├── footer.php                 # Global footer & quick links
+│   ├── floating_contact.php       # Floating WhatsApp contact badge
+│   ├── modal_role_details.php     # Accessible role details modal
+│   └── scripts.php                # Global script tags
+├── components/
+│   ├── group_facts.php            # Group Facts section (sticky stage)
+│   ├── india_map_svg.php          # 36 state vector map + 33 markers
+│   └── formatted_india_paths.inc  # SVG state boundaries
+├── handlers/
+│   ├── csrf.php                   # Session CSRF token management
+│   ├── contact_submit.php         # Secure enquiry processor (safe log mode)
+│   └── recruitment_submit.php     # Application processor & file validation
+└── assets/
+    ├── css/
+    │   ├── global.css             # Base reset & typography
+    │   └── components.css         # Component styling & animations
+    ├── js/
+    │   ├── main.js                # Nav toggle, mega-menu & contact AJAX
+    │   ├── scroll_counter.js      # India map & scroll progress counters
+    │   ├── services_filter.js     # Services dropdown & anchor scroll
+    │   ├── careers_filter.js      # Real-time search, filters & modal
+    │   ├── accordion.js           # FAQ accordion controller
+    │   └── recruitment_form.js    # Multi-step wizard transition
+    └── media/                     # Logos, videos, posters, vectors
 ```
 
-Windows alternative: `py -m http.server 8000 --directory dist`.
-Open http://localhost:8000 . Python 3 is required for this command.
-Do not double-click index.html: root-relative assets and fetch navigation require HTTP.
-No npm install, framework, compilation or build step is needed.
+## Local Development & Testing
 
-## Where to edit
-- `dist/*.html`: editable page source, not generated output.
-- `dist/style.css`: branding, responsive layout and motion.
-- `dist/app.js`: navigation, security-scan overlay, video, job filters and demo forms.
-- `dist/assets/`: included images and videos; current hero is guards-wide.mp4 with guards-wide.jpg poster.
-- `dist/ASSET_CREDITS.txt`: sources and stock-footage licence information.
-- `ANTIGRAVITY_PROMPTS.md`: initial handoff and focused follow-up prompts.
+Run PHP's built-in development server from within `php_build/`:
 
-Pages: homepage, services, products, careers, recruitment, about, contact and policies. industries.html redirects to services.html#environments.
-Header/footer markup is repeated in HTML pages: update consistently. Navigation replaces only main content, so initialise new page behaviours in initialisePage() and clean up listeners when needed.
+```bash
+cd php_build
+php -S localhost:8000
+```
 
-## Current design
-Navy/red/white branding, original headline “Confidence. At every step.”, full-width cropped guard footage with no blurred padding, muted inline looping playback without visible play/pause controls. Reduced-motion preference pauses the video. Security shield and moving scan accompany page navigation and pending requests. No visible loading text.
+Open `http://localhost:8000` in your browser. All pages, interactive filters, modal dialogs, and forms function locally.
 
-## Demo boundaries
-Enquiry and application forms do not send or store submissions. Careers are sample roles, not confirmed vacancies. Products are enquiry-only, with no checkout. There is no admin authentication, database or production backend in this ZIP.
-Production work requires enquiry delivery, secure recruitment/CV handling and server validation, approved privacy/retention rules, admin authentication, live vacancy management and client-approved business information.
-
-## Validation and deployment
-Latest checks: JavaScript syntax, desktop video playback (muted/loop/no controls), navigation, browser Back and mobile width/overflow. Slow-network behaviour, reduced motion, all target devices and native CV selection still need team acceptance testing.
-Test every page via a direct URL; mobile menu; browser back/forward; fast repeated navigation; reduced motion; unavailable video; job filters; recruitment review/edit/completion; contact demo feedback. Confirm no console errors, broken local links or overflow.
-Deploy the CONTENTS of dist as the web root on a static HTTP host. Root-relative links assume a root deployment, not a subdirectory. No SPA rewrite is required; retain individual HTML files. ZIP excludes Git history, credentials and hosting-account configuration. Editing this copy does not update the live demo automatically.
