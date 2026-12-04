@@ -163,145 +163,180 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// 4. Timed Homepage Enquiry Popup & Manual Trigger
-document.addEventListener('DOMContentLoaded', () => {
-    const AUTO_POPUP_DELAY_MS = 20000;
-    const SESSION_KEY = 'onn_enquiry_popup_seen';
+// 4. Timed Homepage & Careers Enquiry Popup (visible-time tracked)
+document.addEventListener("DOMContentLoaded", () => {
+    const HOME_CALLBACK_DELAY_MS = 5000;
+    const HOME_SECOND_ACTION_DELAY_MS = 12000;
+    const CAREERS_PROMPT_DELAY_MS = 12000;
+    const SESSION_KEY = "onn_enquiry_popup_seen";
 
-    const dialog = document.getElementById('enquiry-popup');
-    const closeBtn = document.getElementById('enquiry-popup-close');
-    const popupForm = document.getElementById('popup-enquiry-form');
+    const dialog = document.getElementById("enquiry-popup");
+    const closeBtn = document.getElementById("enquiry-popup-close");
+    const titleEl = document.getElementById("enquiry-popup-title");
+    const writeActionBtn = document.getElementById("popup-write-action");
+    const actionBtns = document.querySelectorAll("[data-popup-action]");
+    const popupForm = document.getElementById("popup-enquiry-form");
     if (!dialog || !popupForm) return;
 
-    const modeInput = document.getElementById('popup-form-mode');
-    const cbFields = document.getElementById('popup-callback-fields');
-    const enqFields = document.getElementById('popup-enquiry-fields');
-    const cbNotice = document.getElementById('popup-callback-notice');
-    const mobileEl = document.getElementById('popup-mobile');
-    const emailEl = document.getElementById('popup-email');
-    const submitBtn = document.getElementById('popup-submit-btn');
-    const statusEl = document.getElementById('popup-form-status');
-    const modeBtns = dialog.querySelectorAll('[data-popup-mode]');
+    const modeInput = document.getElementById("popup-form-mode");
+    const sourceInput = document.getElementById("popup-form-source");
+    const nameEl = document.getElementById("popup-name");
+    const nameOptEl = document.getElementById("popup-name-opt");
+    const extraEl = document.getElementById("popup-enquiry-extra");
+    const mobileEl = document.getElementById("popup-mobile");
+    const msgLabelEl = document.getElementById("popup-message-label");
+    const submitBtn = document.getElementById("popup-submit-btn");
+    const statusEl = document.getElementById("popup-form-status");
     let lastFocusedEl = null;
 
-    const setPopupMode = (nextMode) => {
-        const isCallback = nextMode === 'callback';
+    const isUserTyping = () => {
+        const ae = document.activeElement;
+        return ae && ["INPUT", "TEXTAREA", "SELECT"].includes(ae.tagName);
+    };
+
+    const setPopupMode = (nextMode, showForm = true) => {
+        const isCallback = nextMode === "callback";
         if (modeInput) modeInput.value = nextMode;
-        popupForm.setAttribute('data-mode', nextMode);
-        if (cbFields) cbFields.style.display = isCallback ? 'block' : 'none';
-        if (enqFields) enqFields.style.display = isCallback ? 'none' : 'block';
-        if (cbNotice) cbNotice.style.display = isCallback ? 'block' : 'none';
-        if (mobileEl) mobileEl.required = isCallback;
-        if (emailEl) emailEl.required = !isCallback;
+        popupForm.setAttribute("data-mode", nextMode);
+        popupForm.style.display = showForm ? "block" : "none";
+        if (extraEl) extraEl.style.display = isCallback ? "none" : "block";
+        if (nameEl) nameEl.required = isCallback;
+        if (nameOptEl) nameOptEl.style.display = isCallback ? "none" : "inline";
+        if (msgLabelEl) msgLabelEl.textContent = isCallback ? "Requirements or notes (optional)" : "What do you need?";
         if (submitBtn) {
             submitBtn.innerHTML = isCallback
-                ? 'Request Callback <span>↗</span>'
-                : 'Send Enquiry <span>↗</span>';
+                ? "Request a Callback <span>↗</span>"
+                : "Send Enquiry <span>↗</span>";
         }
-        modeBtns.forEach((btn) => {
-            const active = btn.getAttribute('data-popup-mode') === nextMode;
-            btn.setAttribute('aria-selected', String(active));
-            btn.classList.toggle('dark', !active);
+        actionBtns.forEach((btn) => {
+            const active = btn.getAttribute("data-popup-action") === nextMode;
+            btn.classList.toggle("dark", !active);
         });
     };
 
-    const openPopup = (mode = 'callback') => {
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+    const openPopup = ({ showSecondAction = true, showForm = false, mode = "callback", heading = "How can ONN help?" } = {}) => {
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
         lastFocusedEl = document.activeElement;
-        setPopupMode(mode);
-        if (!dialog.open) {
-            dialog.showModal();
-        }
-        const nameInput = document.getElementById('popup-name');
-        if (nameInput) nameInput.focus();
+        if (titleEl) titleEl.textContent = heading;
+        if (writeActionBtn) writeActionBtn.style.display = showSecondAction ? "inline-flex" : "none";
+        setPopupMode(mode, showForm);
+        if (!dialog.open) dialog.showModal();
     };
 
     const closePopup = () => {
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
         if (dialog.open) dialog.close();
-        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-            lastFocusedEl.focus();
-        }
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
     };
 
-    modeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            setPopupMode(btn.getAttribute('data-popup-mode'));
+    actionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const m = btn.getAttribute("data-popup-action") || "callback";
+            setPopupMode(m, true);
+            if (mobileEl) mobileEl.focus();
         });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closePopup);
-    dialog.addEventListener('cancel', () => {
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+    if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    dialog.addEventListener("cancel", () => {
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
     });
 
-    document.querySelectorAll('[data-open-enquiry-popup]').forEach((trigger) => {
-        trigger.addEventListener('click', (e) => {
+    document.querySelectorAll("[data-open-enquiry-popup]").forEach((trigger) => {
+        trigger.addEventListener("click", (e) => {
             e.preventDefault();
-            openPopup(trigger.getAttribute('data-open-enquiry-popup') || 'callback');
+            openPopup({ showSecondAction: true, showForm: true, mode: "callback" });
         });
     });
 
-    // Timed auto-open on homepage only, once per tab session
+    // Visible-time tracker (pauses when tab is hidden)
     const path = window.location.pathname;
-    const isHomepage = (path === '/' || path === '/index.html' || path === '/index.php');
-    let alreadySeen = false;
-    try { alreadySeen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) {}
+    const isHomepage = (path === "/" || path === "/index.html" || path === "/index.php");
+    const isCareers = (path === "/careers.html" || path === "/careers.php");
+    if (sourceInput) sourceInput.value = isCareers ? "careers_popup" : "homepage_enquiry_popup";
 
-    if (isHomepage && !alreadySeen) {
-        window.setTimeout(() => {
-            let seenNow = false;
-            try { seenNow = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) {}
-            if (!seenNow && !dialog.open) {
-                openPopup('callback');
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) {}
+
+    if ((isHomepage || isCareers) && !alreadySeen) {
+        let visibleMs = 0;
+        let firstShown = false;
+        let secondShown = false;
+        const tick = window.setInterval(() => {
+            if (document.hidden) return;
+            visibleMs += 250;
+
+            if (isHomepage) {
+                if (!firstShown && visibleMs >= HOME_CALLBACK_DELAY_MS) {
+                    firstShown = true;
+                    let seenNow = false;
+                    try { seenNow = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) {}
+                    if (!seenNow && !dialog.open && !isUserTyping()) {
+                        openPopup({ showSecondAction: false, showForm: false, mode: "callback" });
+                    }
+                }
+                if (!secondShown && visibleMs >= HOME_SECOND_ACTION_DELAY_MS) {
+                    secondShown = true;
+                    if (writeActionBtn) writeActionBtn.style.display = "inline-flex";
+                    window.clearInterval(tick);
+                }
+            } else if (isCareers && visibleMs >= CAREERS_PROMPT_DELAY_MS) {
+                window.clearInterval(tick);
+                let seenNow = false;
+                try { seenNow = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) {}
+                if (!seenNow && !dialog.open && !isUserTyping()) {
+                    openPopup({
+                        showSecondAction: true,
+                        showForm: false,
+                        mode: "enquiry",
+                        heading: "Have a careers question?"
+                    });
+                }
             }
-        }, AUTO_POPUP_DELAY_MS);
+        }, 250);
     }
 
-    popupForm.addEventListener('submit', async (e) => {
+    popupForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const isCallback = (modeInput?.value || 'callback') === 'callback';
-
-        if (isCallback && mobileEl) {
-            const digits = mobileEl.value.replace(/\D/g, '');
-            if (digits.length < 10) {
-                if (statusEl) {
-                    statusEl.style.display = 'block';
-                    statusEl.style.color = 'var(--red)';
-                    statusEl.textContent = 'Please enter a valid 10-digit mobile number.';
-                }
-                mobileEl.focus();
-                return;
+        const isCallback = (modeInput?.value || "callback") === "callback";
+        const digits = (mobileEl?.value || "").replace(/\D/g, "");
+        if (digits.length < 10) {
+            if (statusEl) {
+                statusEl.style.display = "block";
+                statusEl.style.color = "var(--red)";
+                statusEl.textContent = "Please enter a valid 10-digit mobile number.";
             }
+            mobileEl?.focus();
+            return;
         }
 
         if (statusEl) {
-            statusEl.style.display = 'block';
-            statusEl.style.color = 'var(--navy)';
-            statusEl.textContent = isCallback ? 'Submitting callback request...' : 'Submitting enquiry...';
+            statusEl.style.display = "block";
+            statusEl.style.color = "var(--navy)";
+            statusEl.textContent = isCallback ? "Submitting callback request..." : "Sending enquiry...";
         }
         if (submitBtn) submitBtn.disabled = true;
 
         try {
             const res = await fetch(popupForm.action, {
-                method: 'POST',
+                method: "POST",
                 body: new FormData(popupForm),
-                headers: { 'Accept': 'application/json' }
+                headers: { "Accept": "application/json" }
             });
             const data = await res.json();
             if (statusEl) {
                 if (res.ok && data.success) {
-                    statusEl.style.color = 'var(--navy)';
-                    statusEl.textContent = data.message || 'Request received.';
+                    statusEl.style.color = "var(--navy)";
+                    statusEl.textContent = data.message || "Request saved.";
                 } else {
-                    statusEl.style.color = 'var(--red)';
-                    statusEl.textContent = data.error || 'Unable to process request.';
+                    statusEl.style.color = "var(--red)";
+                    statusEl.textContent = data.error || "Unable to process request.";
                 }
             }
         } catch (_) {
             if (statusEl) {
-                statusEl.style.color = 'var(--red)';
-                statusEl.textContent = 'Demo only: no enquiry was saved and no call was requested.';
+                statusEl.style.color = "var(--red)";
+                statusEl.textContent = "Demo only: no enquiry was saved and no call was requested.";
             }
         } finally {
             if (submitBtn) submitBtn.disabled = false;

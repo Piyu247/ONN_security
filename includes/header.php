@@ -11,6 +11,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../handlers/csrf.php';
 $companyConfig = require __DIR__ . '/../config/company.php';
 $servicesConfig = require __DIR__ . '/../config/services.php';
 

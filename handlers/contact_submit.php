@@ -49,6 +49,10 @@ if (empty($idempotencyKey) || !preg_match('/^[a-zA-Z0-9_-]{16,64}$/', $idempoten
     exit;
 }
 
+if ($mode === 'enquiry' && $name === '') {
+    $name = 'Website Visitor';
+}
+
 if (empty($name) || strlen($name) > 100) {
     http_response_code(422);
     echo json_encode(['success' => false, 'error' => 'Please provide a valid name (up to 100 characters).']);
@@ -87,7 +91,13 @@ if ($mode === 'callback') {
         exit;
     }
 } else {
-    if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    // Enquiry mode: require valid mobile OR valid email (phone-only is valid)
+    if ($normalizedPhone === '' && (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+        http_response_code(422);
+        echo json_encode(['success' => false, 'error' => 'Please provide a valid 10-digit mobile number.']);
+        exit;
+    }
+    if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         http_response_code(422);
         echo json_encode(['success' => false, 'error' => 'Please provide a valid email address.']);
         exit;
