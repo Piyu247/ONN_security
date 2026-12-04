@@ -162,3 +162,149 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+
+// 4. Timed Homepage Enquiry Popup & Manual Trigger
+document.addEventListener('DOMContentLoaded', () => {
+    const AUTO_POPUP_DELAY_MS = 20000;
+    const SESSION_KEY = 'onn_enquiry_popup_seen';
+
+    const dialog = document.getElementById('enquiry-popup');
+    const closeBtn = document.getElementById('enquiry-popup-close');
+    const popupForm = document.getElementById('popup-enquiry-form');
+    if (!dialog || !popupForm) return;
+
+    const modeInput = document.getElementById('popup-form-mode');
+    const cbFields = document.getElementById('popup-callback-fields');
+    const enqFields = document.getElementById('popup-enquiry-fields');
+    const cbNotice = document.getElementById('popup-callback-notice');
+    const mobileEl = document.getElementById('popup-mobile');
+    const emailEl = document.getElementById('popup-email');
+    const submitBtn = document.getElementById('popup-submit-btn');
+    const statusEl = document.getElementById('popup-form-status');
+    const modeBtns = dialog.querySelectorAll('[data-popup-mode]');
+    let lastFocusedEl = null;
+
+    const setPopupMode = (nextMode) => {
+        const isCallback = nextMode === 'callback';
+        if (modeInput) modeInput.value = nextMode;
+        popupForm.setAttribute('data-mode', nextMode);
+        if (cbFields) cbFields.style.display = isCallback ? 'block' : 'none';
+        if (enqFields) enqFields.style.display = isCallback ? 'none' : 'block';
+        if (cbNotice) cbNotice.style.display = isCallback ? 'block' : 'none';
+        if (mobileEl) mobileEl.required = isCallback;
+        if (emailEl) emailEl.required = !isCallback;
+        if (submitBtn) {
+            submitBtn.innerHTML = isCallback
+                ? 'Request Callback <span>↗</span>'
+                : 'Send Enquiry <span>↗</span>';
+        }
+        modeBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-popup-mode') === nextMode;
+            btn.setAttribute('aria-selected', String(active));
+            btn.classList.toggle('dark', !active);
+        });
+    };
+
+    const openPopup = (mode = 'callback') => {
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+        lastFocusedEl = document.activeElement;
+        setPopupMode(mode);
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+        const nameInput = document.getElementById('popup-name');
+        if (nameInput) nameInput.focus();
+    };
+
+    const closePopup = () => {
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+        if (dialog.open) dialog.close();
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+        }
+    };
+
+    modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setPopupMode(btn.getAttribute('data-popup-mode'));
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closePopup);
+    dialog.addEventListener('cancel', () => {
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+    });
+
+    document.querySelectorAll('[data-open-enquiry-popup]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            openPopup(trigger.getAttribute('data-open-enquiry-popup') || 'callback');
+        });
+    });
+
+    // Timed auto-open on homepage only, once per tab session
+    const path = window.location.pathname;
+    const isHomepage = (path === '/' || path === '/index.html' || path === '/index.php');
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) {}
+
+    if (isHomepage && !alreadySeen) {
+        window.setTimeout(() => {
+            let seenNow = false;
+            try { seenNow = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) {}
+            if (!seenNow && !dialog.open) {
+                openPopup('callback');
+            }
+        }, AUTO_POPUP_DELAY_MS);
+    }
+
+    popupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const isCallback = (modeInput?.value || 'callback') === 'callback';
+
+        if (isCallback && mobileEl) {
+            const digits = mobileEl.value.replace(/\D/g, '');
+            if (digits.length < 10) {
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = 'var(--red)';
+                    statusEl.textContent = 'Please enter a valid 10-digit mobile number.';
+                }
+                mobileEl.focus();
+                return;
+            }
+        }
+
+        if (statusEl) {
+            statusEl.style.display = 'block';
+            statusEl.style.color = 'var(--navy)';
+            statusEl.textContent = isCallback ? 'Submitting callback request...' : 'Submitting enquiry...';
+        }
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+            const res = await fetch(popupForm.action, {
+                method: 'POST',
+                body: new FormData(popupForm),
+                headers: { 'Accept': 'application/json' }
+            });
+            const data = await res.json();
+            if (statusEl) {
+                if (res.ok && data.success) {
+                    statusEl.style.color = 'var(--navy)';
+                    statusEl.textContent = data.message || 'Request received.';
+                } else {
+                    statusEl.style.color = 'var(--red)';
+                    statusEl.textContent = data.error || 'Unable to process request.';
+                }
+            }
+        } catch (_) {
+            if (statusEl) {
+                statusEl.style.color = 'var(--red)';
+                statusEl.textContent = 'Demo only: no enquiry was saved and no call was requested.';
+            }
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+        }
+    });
+});

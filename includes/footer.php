@@ -22,7 +22,7 @@ $company = $companyData['company'] ?? [];
                 <h4>Explore</h4>
                 <a href="<?= BASE_URL ?>/services.html">Our solutions</a>
                 <a href="<?= BASE_URL ?>/products.html">Security systems</a>
-                <a href="<?= BASE_URL ?>/careers.html">Careers</a>
+                <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener">Careers <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
                 <a href="<?= BASE_URL ?>/services.html#environments">Service environments</a>
                 <a href="<?= BASE_URL ?>/about.html">About ONN</a>
                 <a href="<?= BASE_URL ?>/contact.html">Contact us</a>
@@ -59,4 +59,5 @@ $company = $companyData['company'] ?? [];
     </footer>
 
     <?php require __DIR__ . '/floating_contact.php'; ?>
+    <?php require __DIR__ . '/enquiry_popup.php'; ?>
 

@@ -158,8 +158,8 @@ require __DIR__ . '/includes/navbar.php';
                 <span>Supervision</span>
                 <span>Site support</span>
             </div>
-            <a class="button dark" href="<?= BASE_URL ?>/careers.html">
-                Explore careers <span>↗</span>
+            <a class="button dark" href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener">
+                Explore careers <span>↗</span><span class="sr-only"> (opens in a new tab)</span>
             </a>
             <small>Career interests shown, not confirmed vacancies.</small>
         </div>

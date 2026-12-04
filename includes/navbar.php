@@ -16,7 +16,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
             <span>ONN Security &amp; Intelligence Solutions Pvt. Ltd.</span>
             <span>
                 Talegaon Dabhade, Pune <i aria-hidden="true"></i>
-                <a href="<?= BASE_URL ?>/careers.html">Build your career with ONN ↗</a>
+                <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener">Build your career with ONN <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
             </span>
         </div>
     </div>
@@ -76,7 +76,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
                 </details>
 
                 <a href="<?= BASE_URL ?>/products.html" <?= isActiveRoute('products.php') ?>>Products</a>
-                <a href="<?= BASE_URL ?>/careers.html" <?= isActiveRoute('careers.php') ?>>Careers</a>
+                <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener" <?= isActiveRoute('careers.php') ?>>Careers <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
                 <a href="<?= BASE_URL ?>/about.html" <?= isActiveRoute('about.php') ?>>About us</a>
                 <a href="tel:+917073528438" class="nav-call-mobile">Call Now: +91 7073528438</a>
             </nav>
@@ -85,7 +85,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
                 <a class="button small dark" href="tel:+917073528438" title="Call ONN Security (number to be confirmed before launch)">
                     Call Now
                 </a>
-                <a class="button small" href="<?= BASE_URL ?>/contact.html?mode=callback#enquiry">
+                <a class="button small" href="<?= BASE_URL ?>/contact.html?mode=callback#enquiry" data-open-enquiry-popup="callback">
                     Request a Callback <span>↗</span>
                 </a>
             </div>
