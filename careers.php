@@ -61,6 +61,16 @@ require __DIR__ . '/includes/navbar.php';
                     <span class="hero-pill">Structured Growth</span>
                     <span class="hero-pill">Pan-India Deployment</span>
                 </div>
+
+                <div style="margin-top:18px;max-width:280px;">
+                    <label for="explore-roles-select" style="display:block;font-size:11px;font-weight:700;letter-spacing:1px;color:#cbd7df;margin-bottom:6px;text-transform:uppercase;">Explore Roles</label>
+                    <select id="explore-roles-select" class="job-filter-select" style="width:100%;padding:10px 12px;background:#fff;color:#0d2233;border:1px solid #dbe1e4;font-weight:600;">
+                        <option value="">Select a role to view...</option>
+                        <?php foreach ($sampleRoles as $r): ?>
+                            <option value="<?= e($r['title']) ?>"><?= e($r['title']) ?> (<?= e($r['team']) ?>)</option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
             </div>
 
             <!-- Prominent Job Search Interface (Inside / Anchored to Hero) -->
@@ -77,65 +87,63 @@ require __DIR__ . '/includes/navbar.php';
                     id="careers-search-form"
                     role="search"
                     aria-label="Search job openings"
+                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;"
                 >
                     <div class="search-field">
-                        <label for="search-keyword-input" class="search-field-label">
-                            Job title or keyword
-                        </label>
-                        <div class="search-input-wrap">
-                            <svg
-                                class="search-input-icon"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                            >
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
-                            <input
-                                id="search-keyword-input"
-                                type="text"
-                                class="search-input"
-                                placeholder="e.g. Security Officer, Supervisor, Guard"
-                                autocomplete="off"
-                            >
-                        </div>
+                        <label for="search-role-select" class="search-field-label">Role</label>
+                        <select id="search-role-select" class="search-input" style="padding:11px 12px;">
+                            <option value="all">All roles</option>
+                            <?php foreach ($sampleRoles as $r): ?>
+                                <option value="<?= e($r['title']) ?>"><?= e($r['title']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
 
                     <div class="search-field">
-                        <label for="search-location-input" class="search-field-label">
-                            City or location
-                        </label>
-                        <div class="search-input-wrap">
-                            <svg
-                                class="search-input-icon"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                            >
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            <input
-                                id="search-location-input"
-                                type="text"
-                                class="search-input"
-                                placeholder="e.g. Pune, Maharashtra"
-                                autocomplete="off"
-                            >
-                        </div>
+                        <label for="search-keyword-input" class="search-field-label">Keyword (optional)</label>
+                        <input
+                            id="search-keyword-input"
+                            type="text"
+                            class="search-input"
+                            placeholder="e.g. Guarding, Patrol"
+                            autocomplete="off"
+                            style="padding:11px 12px;"
+                        >
+                    </div>
+
+                    <div class="search-field">
+                        <label for="search-country-select" class="search-field-label">Country</label>
+                        <select id="search-country-select" class="search-input" style="padding:11px 12px;">
+                            <option value="India" selected>India</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="search-state-select" class="search-field-label">State</label>
+                        <select id="search-state-select" class="search-input" style="padding:11px 12px;">
+                            <option value="all">All states</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="search-location-input" class="search-field-label">City</label>
+                        <input
+                            id="search-location-input"
+                            type="text"
+                            list="careers-city-list"
+                            class="search-input"
+                            placeholder="Search city (e.g. Pune)"
+                            autocomplete="off"
+                            style="padding:11px 12px;"
+                        >
+                        <datalist id="careers-city-list">
+                            <option value="Pune">
+                        </datalist>
                     </div>
 
                     <div class="search-action">
-                        <button type="submit" class="button careers-search-btn">
+                        <button type="submit" class="button careers-search-btn" style="width:100%;justify-content:center;">
                             <span>SEARCH JOBS</span>
                             <span aria-hidden="true" class="search-btn-arrow">→</span>
                         </button>

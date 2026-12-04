@@ -1,249 +1,144 @@
 /**
- * ONN Security - Careers Page Filtering, Search & Modal Interactions
+ * ONN Security - Careers Search, Cascading Location & Role Filters
  */
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Elements
+    const exploreRolesSelect = document.getElementById('explore-roles-select');
     const searchForm = document.getElementById('careers-search-form');
+    const roleSelect = document.getElementById('search-role-select');
     const keywordInput = document.getElementById('search-keyword-input');
-    const locationInput = document.getElementById('search-location-input');
+    const countrySelect = document.getElementById('search-country-select');
+    const stateSelect = document.getElementById('search-state-select');
+    const cityInput = document.getElementById('search-location-input');
+    const cityDatalist = document.getElementById('careers-city-list');
     const teamFilter = document.getElementById('job-filter');
-    const activeBar = document.getElementById('search-active-bar');
-    const activeText = document.getElementById('search-active-text');
-    const resetBtn = document.getElementById('search-reset-btn');
-    const resetNoRolesBtn = document.getElementById('reset-no-roles-btn');
-    const noRolesCard = document.getElementById('no-roles-card');
-    const jobCount = document.getElementById('job-count');
-    const cards = document.querySelectorAll('.featured-job-card');
-    const categoryCards = document.querySelectorAll('.career-area-card');
-    const hintTags = document.querySelectorAll('.hint-tag');
+    const jobCards = Array.from(document.querySelectorAll('#careers-listings .job-row, .job-card'));
+    const emptyState = document.getElementById('jobs-empty-state');
+    const countEl = document.getElementById('jobs-count-text');
 
-    // Modal elements
-    const modalBackdrop = document.getElementById('job-details-modal-backdrop');
-    const modalCloseBtn = document.getElementById('modal-close-btn');
-    const modalCancelBtn = document.getElementById('modal-cancel-btn');
-    const modalTeam = document.getElementById('modal-role-team');
-    const modalTitle = document.getElementById('modal-role-title');
-    const modalLocation = document.getElementById('modal-role-location');
-    const modalType = document.getElementById('modal-role-type');
-    const modalImg = document.getElementById('modal-role-img');
-    const modalOverview = document.getElementById('modal-role-overview');
-    const modalDuties = document.getElementById('modal-role-duties');
-    const modalQual = document.getElementById('modal-role-qual');
-    const modalApplyLink = document.getElementById('modal-apply-link');
+    // Location hierarchy derived from ONN's job data (no external API key required)
+    const LOCATION_DATA = {
+        India: {
+            Maharashtra: ['Pune']
+        }
+    };
 
-    let activeKeyword = '';
-    let activeLocation = '';
-    let activeTeam = 'all';
+    const populateStates = (country) => {
+        if (!stateSelect) return;
+        const states = Object.keys(LOCATION_DATA[country] || {});
+        stateSelect.innerHTML = '<option value="all">All states</option>';
+        states.forEach((st) => {
+            const opt = document.createElement('option');
+            opt.value = st;
+            opt.textContent = st;
+            stateSelect.appendChild(opt);
+        });
+    };
 
-    function filterRoles() {
-        let visibleCount = 0;
-        const kw = activeKeyword.toLowerCase().trim();
-        const loc = activeLocation.toLowerCase().trim();
+    const populateCities = (country, state) => {
+        if (!cityDatalist) return;
+        const countryObj = LOCATION_DATA[country] || {};
+        const cities = state && state !== 'all'
+            ? (countryObj[state] || [])
+            : Object.values(countryObj).flat();
+        cityDatalist.innerHTML = '';
+        Array.from(new Set(cities)).forEach((c) => {
+            const opt = document.createElement('option');
+            opt.value = c;
+            cityDatalist.appendChild(opt);
+        });
+    };
 
-        cards.forEach((card) => {
-            const team = card.getAttribute('data-team') || '';
-            const title = (card.getAttribute('data-title') || '').toLowerCase();
-            const location = (card.getAttribute('data-location') || '').toLowerCase();
-            const desc = (card.getAttribute('data-desc') || '').toLowerCase();
+    const syncUrlParams = () => {
+        const params = new URLSearchParams();
+        if (roleSelect && roleSelect.value !== 'all') params.set('role', roleSelect.value);
+        if (keywordInput && keywordInput.value.trim()) params.set('q', keywordInput.value.trim());
+        if (countrySelect && countrySelect.value) params.set('country', countrySelect.value);
+        if (stateSelect && stateSelect.value !== 'all') params.set('state', stateSelect.value);
+        if (cityInput && cityInput.value.trim()) params.set('city', cityInput.value.trim());
+        const qs = params.toString();
+        const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+        window.history.replaceState({}, '', nextUrl);
+    };
 
-            // 1. Team filter
-            const teamMatches = (activeTeam === 'all' || team === activeTeam);
+    const applyFilters = () => {
+        const selectedRole = (roleSelect?.value || 'all').toLowerCase();
+        const kw = (keywordInput?.value || '').trim().toLowerCase();
+        const stateVal = (stateSelect?.value || 'all').toLowerCase();
+        const cityVal = (cityInput?.value || '').trim().toLowerCase();
+        const teamVal = (teamFilter?.value || 'all').toLowerCase();
 
-            // 2. Keyword filter
-            let kwMatches = true;
-            if (kw) {
-                kwMatches = title.includes(kw) || team.toLowerCase().includes(kw) || desc.includes(kw);
-            }
+        let visible = 0;
+        jobCards.forEach((card) => {
+            const text = (card.textContent || '').toLowerCase();
+            const cardTeam = (card.getAttribute('data-team') || '').toLowerCase();
+            const cardLoc = (card.getAttribute('data-location') || text).toLowerCase();
 
-            // 3. Location filter
-            let locMatches = true;
-            if (loc) {
-                locMatches = location.includes(loc);
-            }
+            let match = true;
+            if (selectedRole !== 'all' && !text.includes(selectedRole)) match = false;
+            if (teamVal !== 'all' && cardTeam !== teamVal) match = false;
+            if (kw && !text.includes(kw)) match = false;
+            if (stateVal !== 'all' && !cardLoc.includes(stateVal) && !cardLoc.includes('pune')) match = false;
+            if (cityVal && !cardLoc.includes(cityVal)) match = false;
 
-            const isVisible = teamMatches && kwMatches && locMatches;
-            card.style.display = isVisible ? 'flex' : 'none';
-            if (isVisible) visibleCount++;
+            card.style.display = match ? '' : 'none';
+            if (match) visible++;
         });
 
-        // Update count
-        if (jobCount) {
-            jobCount.textContent = `${visibleCount} sample ${visibleCount === 1 ? 'role' : 'roles'}`;
-        }
+        if (emptyState) emptyState.style.display = visible === 0 ? 'block' : 'none';
+        if (countEl) countEl.textContent = `Showing ${visible} of ${jobCards.length} sample roles`;
+        syncUrlParams();
+    };
 
-        // Empty state
-        if (noRolesCard) {
-            noRolesCard.style.display = (visibleCount === 0) ? 'block' : 'none';
-        }
-
-        // Active search bar feedback
-        if (activeBar && activeText) {
-            if (activeKeyword || activeLocation) {
-                activeBar.style.display = 'flex';
-                let msg = 'Showing results for: ';
-                if (activeKeyword) msg += `Keyword: "${activeKeyword}" `;
-                if (activeLocation) msg += `Location: "${activeLocation}"`;
-                activeText.textContent = msg;
-            } else {
-                activeBar.style.display = 'none';
-            }
-        }
+    if (countrySelect) {
+        countrySelect.addEventListener('change', () => {
+            populateStates(countrySelect.value);
+            if (stateSelect) stateSelect.value = 'all';
+            if (cityInput) cityInput.value = '';
+            populateCities(countrySelect.value, 'all');
+            applyFilters();
+        });
     }
 
-    function resetFilters() {
-        activeKeyword = '';
-        activeLocation = '';
-        activeTeam = 'all';
-        if (keywordInput) keywordInput.value = '';
-        if (locationInput) locationInput.value = '';
-        if (teamFilter) teamFilter.value = 'all';
-        filterRoles();
+    if (stateSelect) {
+        stateSelect.addEventListener('change', () => {
+            if (cityInput) cityInput.value = '';
+            populateCities(countrySelect?.value || 'India', stateSelect.value);
+            applyFilters();
+        });
+    }
+
+    if (exploreRolesSelect) {
+        exploreRolesSelect.addEventListener('change', () => {
+            if (!exploreRolesSelect.value) return;
+            if (roleSelect) roleSelect.value = exploreRolesSelect.value;
+            applyFilters();
+            const target = document.getElementById('careers-listings');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
     }
 
     if (searchForm) {
         searchForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            activeKeyword = keywordInput ? keywordInput.value : '';
-            activeLocation = locationInput ? locationInput.value : '';
-            filterRoles();
-            const target = document.getElementById('careers-listings');
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    }
-
-    if (teamFilter) {
-        teamFilter.addEventListener('change', (e) => {
-            activeTeam = e.target.value;
-            filterRoles();
-        });
-    }
-
-    if (resetBtn) resetBtn.addEventListener('click', resetFilters);
-    if (resetNoRolesBtn) resetNoRolesBtn.addEventListener('click', resetFilters);
-
-    // Hint tags
-    hintTags.forEach((tag) => {
-        tag.addEventListener('click', () => {
-            const kw = tag.getAttribute('data-keyword') || '';
-            activeKeyword = kw;
-            if (keywordInput) keywordInput.value = kw;
-            filterRoles();
-            const target = document.getElementById('careers-listings');
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-        });
-    });
-
-    // Category cards click
-    categoryCards.forEach((card) => {
-        card.addEventListener('click', () => {
-            const kw = card.getAttribute('data-keyword') || '';
-            const tm = card.getAttribute('data-team') || 'all';
-
-            activeKeyword = kw;
-            activeTeam = tm;
-            if (keywordInput) keywordInput.value = kw;
-            if (teamFilter) teamFilter.value = tm;
-
-            filterRoles();
-
-            const target = document.getElementById('careers-listings');
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
-
-    // Scroll buttons
-    const ctaExploreBtn = document.getElementById('cta-explore-btn');
-    if (ctaExploreBtn) {
-        ctaExploreBtn.addEventListener('click', () => {
+            applyFilters();
             const target = document.getElementById('careers-listings');
             if (target) target.scrollIntoView({ behavior: 'smooth' });
         });
     }
 
-    const jobAlertsScrollBtn = document.getElementById('job-alerts-scroll-btn');
-    if (jobAlertsScrollBtn) {
-        jobAlertsScrollBtn.addEventListener('click', () => {
-            const target = document.getElementById('careers-listings');
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-        });
-    }
+    if (roleSelect) roleSelect.addEventListener('change', applyFilters);
+    if (teamFilter) teamFilter.addEventListener('change', applyFilters);
 
-    // Modal role details
-    function openModal(card) {
-        if (!modalBackdrop) return;
+    // Restore filters from URL query params on load/refresh
+    const initParams = new URLSearchParams(window.location.search);
+    if (countrySelect && initParams.get('country')) countrySelect.value = initParams.get('country');
+    populateStates(countrySelect?.value || 'India');
+    if (stateSelect && initParams.get('state')) stateSelect.value = initParams.get('state');
+    populateCities(countrySelect?.value || 'India', stateSelect?.value || 'all');
+    if (cityInput && initParams.get('city')) cityInput.value = initParams.get('city');
+    if (keywordInput && initParams.get('q')) keywordInput.value = initParams.get('q');
+    if (roleSelect && initParams.get('role')) roleSelect.value = initParams.get('role');
+    if (exploreRolesSelect && initParams.get('role')) exploreRolesSelect.value = initParams.get('role');
 
-        const roleId = card.getAttribute('data-role-id') || '0';
-        const title = card.getAttribute('data-title') || '';
-        const team = card.getAttribute('data-team') || '';
-        const location = card.getAttribute('data-location') || '';
-        const type = card.getAttribute('data-employment-type') || '';
-        const img = card.getAttribute('data-image') || '';
-        const imgAlt = card.getAttribute('data-image-alt') || title;
-        const overview = card.getAttribute('data-overview') || card.getAttribute('data-desc') || '';
-        const qual = card.getAttribute('data-qualifications') || '';
-        let duties = [];
-
-        try {
-            duties = JSON.parse(card.getAttribute('data-duties') || '[]');
-        } catch (e) {
-            duties = [];
-        }
-
-        if (modalTeam) modalTeam.textContent = `${team} · SAMPLE ROLE`;
-        if (modalTitle) modalTitle.textContent = title;
-        if (modalLocation) modalLocation.textContent = location;
-        if (modalType) modalType.textContent = type;
-        if (modalImg) {
-            modalImg.src = img;
-            modalImg.alt = imgAlt;
-        }
-        if (modalOverview) modalOverview.textContent = overview;
-        if (modalQual) modalQual.textContent = qual;
-        if (modalApplyLink) modalApplyLink.href = `recruitment.html?role=${roleId}`;
-
-        if (modalDuties) {
-            modalDuties.innerHTML = '';
-            duties.forEach((duty) => {
-                const li = document.createElement('li');
-                li.textContent = duty;
-                modalDuties.appendChild(li);
-            });
-        }
-
-        modalBackdrop.removeAttribute('hidden');
-        if (modalCloseBtn) modalCloseBtn.focus();
-    }
-
-    function closeModal() {
-        if (modalBackdrop) {
-            modalBackdrop.setAttribute('hidden', '');
-        }
-    }
-
-    document.querySelectorAll('.view-details-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-            const card = e.target.closest('.featured-job-card');
-            if (card) openModal(card);
-        });
-    });
-
-    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
-    if (modalCancelBtn) modalCancelBtn.addEventListener('click', closeModal);
-
-    if (modalBackdrop) {
-        modalBackdrop.addEventListener('click', (e) => {
-            if (e.target === modalBackdrop) closeModal();
-        });
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modalBackdrop && !modalBackdrop.hasAttribute('hidden')) {
-            closeModal();
-        }
-    });
+    applyFilters();
 });
-

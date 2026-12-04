@@ -199,9 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (modeInput) modeInput.value = nextMode;
         popupForm.setAttribute("data-mode", nextMode);
         popupForm.style.display = showForm ? "block" : "none";
-        if (extraEl) extraEl.style.display = isCallback ? "none" : "block";
-        if (nameEl) nameEl.required = isCallback;
-        if (nameOptEl) nameOptEl.style.display = isCallback ? "none" : "inline";
+        if (nameEl) nameEl.required = true;
         if (msgLabelEl) msgLabelEl.textContent = isCallback ? "Requirements or notes (optional)" : "What do you need?";
         if (submitBtn) {
             submitBtn.innerHTML = isCallback

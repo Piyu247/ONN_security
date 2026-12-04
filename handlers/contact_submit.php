@@ -49,13 +49,9 @@ if (empty($idempotencyKey) || !preg_match('/^[a-zA-Z0-9_-]{16,64}$/', $idempoten
     exit;
 }
 
-if ($mode === 'enquiry' && $name === '') {
-    $name = 'Website Visitor';
-}
-
 if (empty($name) || strlen($name) > 100) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Please provide a valid name (up to 100 characters).']);
+    echo json_encode(['success' => false, 'error' => 'Please provide your full name (up to 100 characters).']);
     exit;
 }
 
