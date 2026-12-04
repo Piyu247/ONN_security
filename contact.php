@@ -98,12 +98,38 @@ require __DIR__ . '/includes/navbar.php';
                 </div>
             </div>
 
-            <form id="enquiry" action="<?= BASE_URL ?>/handlers/contact_submit.php" method="POST">
+            <?php
+            $mode = ($_GET['mode'] ?? '') === 'callback' ? 'callback' : 'enquiry';
+            ?>
+            <form id="enquiry" action="<?= BASE_URL ?>/handlers/contact_submit.php" method="POST" data-mode="<?= e($mode) ?>">
                 <?= renderCsrfInput() ?>
                 <!-- Honeypot field for bot protection -->
                 <input type="text" name="website_hp" style="display:none;" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="mode" id="form-mode" value="<?= e($mode) ?>">
+                <input type="hidden" name="idempotency_key" id="idempotency-key" value="<?= bin2hex(random_bytes(16)) ?>">
 
-                <label htmlFor="name">Your name</label>
+                <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;" role="tablist" aria-label="Contact form mode">
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="<?= $mode === 'callback' ? 'true' : 'false' ?>"
+                        class="button small <?= $mode === 'callback' ? '' : 'dark' ?>"
+                        data-switch-mode="callback"
+                    >
+                        Request a Callback
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="<?= $mode === 'enquiry' ? 'true' : 'false' ?>"
+                        class="button small <?= $mode === 'enquiry' ? '' : 'dark' ?>"
+                        data-switch-mode="enquiry"
+                    >
+                        General Enquiry
+                    </button>
+                </div>
+
+                <label for="name">Full name</label>
                 <input
                     autocomplete="name"
                     id="name"
@@ -112,20 +138,41 @@ require __DIR__ . '/includes/navbar.php';
                     required
                 >
 
-                <div class="form-row">
+                <div id="callback-fields" style="display: <?= $mode === 'callback' ? 'block' : 'none' ?>;">
+                    <label for="mobile">Mobile number (India +91 default)</label>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <input
+                            id="country_code"
+                            name="country_code"
+                            value="+91"
+                            aria-label="Country code"
+                            style="width:76px;flex-shrink:0;text-align:center;"
+                        >
+                        <input
+                            autocomplete="tel-national"
+                            id="mobile"
+                            name="mobile"
+                            placeholder="10-digit mobile number"
+                            type="tel"
+                            <?= $mode === 'callback' ? 'required' : '' ?>
+                        >
+                    </div>
+                </div>
+
+                <div id="enquiry-fields" class="form-row" style="display: <?= $mode === 'enquiry' ? 'grid' : 'none' ?>;">
                     <div>
-                        <label htmlFor="email">Email address</label>
+                        <label for="email">Email address</label>
                         <input
                             autocomplete="email"
                             id="email"
                             name="email"
                             placeholder="you@company.com"
-                            required
                             type="email"
+                            <?= $mode === 'enquiry' ? 'required' : '' ?>
                         >
                     </div>
                     <div>
-                        <label htmlFor="interest">I’m interested in</label>
+                        <label for="interest">I’m interested in</label>
                         <select id="interest" name="interest">
                             <?php foreach ($validOptions as $opt): ?>
                                 <option value="<?= e($opt) ?>" <?= $opt === $selectedInterest ? 'selected' : '' ?>>
@@ -136,7 +183,7 @@ require __DIR__ . '/includes/navbar.php';
                     </div>
                 </div>
 
-                <label htmlFor="message">Your requirements</label>
+                <label for="message">Requirements or notes (optional)</label>
                 <textarea
                     id="message"
                     name="message"
@@ -144,10 +191,14 @@ require __DIR__ . '/includes/navbar.php';
                     rows="3"
                 ><?= e($initialMessage) ?></textarea>
 
-                <button class="button" type="submit">
-                    Preview enquiry <span>↗</span>
+                <p id="callback-notice" style="font-size:12px;color:#152a3a;margin:8px 0 14px;display: <?= $mode === 'callback' ? 'block' : 'none' ?>;">
+                    <strong>Callback Request (Preview):</strong> By submitting, you are requesting a callback from ONN Security. In preview mode, no call is scheduled or saved.
+                </p>
+
+                <button class="button" type="submit" id="enquiry-submit-btn">
+                    <?= $mode === 'callback' ? 'Request Callback (Preview)' : 'Preview enquiry' ?> <span>↗</span>
                 </button>
-                <small>Demo form: entries are not sent or stored. Please use sample details.</small>
+                <small>Preview form: entries are not sent or stored. Please use sample details.</small>
                 
                 <p id="form-status" role="status" style="display: none;"></p>
             </form>

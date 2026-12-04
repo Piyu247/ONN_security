@@ -78,11 +78,17 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
                 <a href="<?= BASE_URL ?>/products.html" <?= isActiveRoute('products.php') ?>>Products</a>
                 <a href="<?= BASE_URL ?>/careers.html" <?= isActiveRoute('careers.php') ?>>Careers</a>
                 <a href="<?= BASE_URL ?>/about.html" <?= isActiveRoute('about.php') ?>>About us</a>
+                <a href="tel:+917073528438" class="nav-call-mobile">Call Now: +91 7073528438</a>
             </nav>
 
-            <a class="button small" href="<?= BASE_URL ?>/contact.html">
-                Let’s talk security <span>↗</span>
-            </a>
+            <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
+                <a class="button small dark" href="tel:+917073528438" title="Call ONN Security (number to be confirmed before launch)">
+                    Call Now
+                </a>
+                <a class="button small" href="<?= BASE_URL ?>/contact.html?mode=callback#enquiry">
+                    Request a Callback <span>↗</span>
+                </a>
+            </div>
 
             <button
                 aria-controls="navigation"
