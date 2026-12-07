@@ -26,6 +26,67 @@ require __DIR__ . '/includes/navbar.php';
 ?>
 
 <main id="main">
+    <!-- Full-Width Search Strip Directly Below Header & Above Hero -->
+    <section class="careers-search-strip" id="careers-job-search" aria-label="Search Career Opportunities" style="background:#f4f5f3;border-bottom:1px solid #dbe1e4;padding:16px 0;">
+        <div class="wrap">
+            <form
+                id="careers-search-form"
+                role="search"
+                aria-label="Search job openings"
+                style="display:grid;grid-template-columns:1.2fr 1.5fr auto;gap:12px;align-items:end;"
+            >
+                <div>
+                    <label for="search-keyword-input" style="display:block;font-size:11px;font-weight:700;letter-spacing:0.8px;color:#152a3a;margin-bottom:4px;text-transform:uppercase;">Role or Keyword</label>
+                    <input
+                        id="search-keyword-input"
+                        type="text"
+                        placeholder="e.g. Supervisor, Security Officer"
+                        autocomplete="off"
+                        style="width:100%;padding:10px 12px;border:1px solid #cfd6da;background:#fff;margin:0;"
+                    >
+                </div>
+
+                <div>
+                    <span style="display:block;font-size:11px;font-weight:700;letter-spacing:0.8px;color:#152a3a;margin-bottom:4px;text-transform:uppercase;">Location (Country / State / City)</span>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;">
+                        <select id="search-country-select" aria-label="Country" style="padding:10px 8px;border:1px solid #cfd6da;background:#fff;margin:0;">
+                            <option value="India" selected>India</option>
+                        </select>
+                        <select id="search-state-select" aria-label="State" style="padding:10px 8px;border:1px solid #cfd6da;background:#fff;margin:0;">
+                            <option value="all">All states</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                        </select>
+                        <input
+                            id="search-location-input"
+                            type="text"
+                            list="careers-city-list"
+                            aria-label="City"
+                            placeholder="City (e.g. Pune)"
+                            autocomplete="off"
+                            style="padding:10px 10px;border:1px solid #cfd6da;background:#fff;margin:0;"
+                        >
+                        <datalist id="careers-city-list">
+                            <option value="Pune">
+                        </datalist>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="button small" style="padding:11px 18px;white-space:nowrap;">
+                        Search Jobs <span>→</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <style>
+            @media (max-width: 860px) {
+                #careers-search-form { grid-template-columns: 1fr !important; }
+                #careers-search-form > div:nth-child(2) > div { grid-template-columns: 1fr !important; }
+                #careers-search-form button[type="submit"] { width: 100%; justify-content: center; }
+            }
+        </style>
+    </section>
+
     <!-- ===================================================================
         PHASE 6.1: Dedicated Careers Hero Section
         =================================================================== -->
@@ -65,110 +126,57 @@ require __DIR__ . '/includes/navbar.php';
                 <div style="margin-top:20px;"><a class="button" href="<?= BASE_URL ?>/recruitment.html#three-tiers"><?= e(t("home_hero_talk")) ?> <span>↗</span></a></div>
             </div>
 
-            <!-- Prominent Job Search Interface (Inside / Anchored to Hero) -->
-            <div class="careers-search-panel" id="careers-job-search">
-                <div class="careers-search-header">
-                    <h2 class="careers-search-title">Search Career Opportunities</h2>
-                    <p class="careers-search-subtitle">
-                        Explore available sample roles by title, keyword, or region
-                    </p>
-                </div>
-
-                <form
-                    class="careers-search-form"
-                    id="careers-search-form"
-                    role="search"
-                    aria-label="Search job openings"
-                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;"
-                >
-                    <div class="search-field">
-                        <label for="search-role-select" class="search-field-label">Role</label>
-                        <select id="search-role-select" class="search-input" style="padding:11px 12px;">
-                            <option value="all">All roles</option>
-                            <?php foreach ($sampleRoles as $r): ?>
-                                <option value="<?= e($r['title']) ?>"><?= e($r['title']) ?></option>
-                            <?php endforeach; ?>
-                        </select>
                     </div>
+    </section>
 
-                    <div class="search-field">
-                        <label for="search-keyword-input" class="search-field-label">Keyword (optional)</label>
-                        <input
-                            id="search-keyword-input"
-                            type="text"
-                            class="search-input"
-                            placeholder="e.g. Guarding, Patrol"
-                            autocomplete="off"
-                            style="padding:11px 12px;"
-                        >
+    <!-- Step 2: 8 Career Areas Grid (4 col desktop / 2 col tablet / 1 col mobile) -->
+    <section class="wrap section" id="career-areas" aria-label="Career Areas">
+        <style>
+            .career-areas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
+            @media (max-width: 1024px) { .career-areas-grid { grid-template-columns: repeat(2, 1fr); } }
+            @media (max-width: 600px) { .career-areas-grid { grid-template-columns: 1fr; } }
+        </style>
+        <div class="eyebrow">CAREER AREAS</div>
+        <h2>Explore Career Areas at ONN</h2>
+        <div class="career-areas-grid">
+            <?php foreach ($careerCategories as $area):
+                $areaCount = 0;
+                foreach ($sampleRoles as $sr) {
+                    if (strcasecmp($sr["team"] ?? "", $area["teamFilter"] ?? "") === 0) {
+                        $areaCount++;
+                    }
+                }
+            ?>
+                <article style="border:1px solid #dbe1e4;background:#fff;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div>
+                        <img src="<?= MEDIA_PATH ?>/<?= e($area["image"]) ?>" alt="<?= e($area["title"]) ?>" style="width:100%;height:150px;object-fit:cover;display:block;">
+                        <div style="padding:16px;">
+                            <div style="font-size:11px;font-weight:700;color:<?= $areaCount > 0 ? "#287452" : "#64717b" ?>;margin-bottom:6px;">
+                                <?= $areaCount > 0 ? ($areaCount . " sample " . ($areaCount === 1 ? "vacancy" : "vacancies")) : "No vacancies listed." ?>
+                            </div>
+                            <h3 style="font-size:17px;margin:0 0 6px;color:var(--navy);"><?= e($area["title"]) ?></h3>
+                            <p style="font-size:13px;color:#64717b;margin:0;line-height:1.5;"><?= e($area["description"]) ?></p>
+                        </div>
                     </div>
-
-                    <div class="search-field">
-                        <label for="search-country-select" class="search-field-label">Country</label>
-                        <select id="search-country-select" class="search-input" style="padding:11px 12px;">
-                            <option value="India" selected>India</option>
-                        </select>
-                    </div>
-
-                    <div class="search-field">
-                        <label for="search-state-select" class="search-field-label">State</label>
-                        <select id="search-state-select" class="search-input" style="padding:11px 12px;">
-                            <option value="all">All states</option>
-                            <option value="Maharashtra">Maharashtra</option>
-                        </select>
-                    </div>
-
-                    <div class="search-field">
-                        <label for="search-location-input" class="search-field-label">City</label>
-                        <input
-                            id="search-location-input"
-                            type="text"
-                            list="careers-city-list"
-                            class="search-input"
-                            placeholder="Search city (e.g. Pune)"
-                            autocomplete="off"
-                            style="padding:11px 12px;"
-                        >
-                        <datalist id="careers-city-list">
-                            <option value="Pune">
-                        </datalist>
-                    </div>
-
-                    <div class="search-action">
-                        <button type="submit" class="button careers-search-btn" style="width:100%;justify-content:center;">
-                            <span>SEARCH JOBS</span>
-                            <span aria-hidden="true" class="search-btn-arrow">→</span>
-                        </button>
-                    </div>
-                </form>
-
-                <div class="careers-categories-hint">
-                    <span class="hint-label">Indian Security Roles:</span>
-                    <div class="hint-tags">
+                    <div style="padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap;">
                         <button
                             type="button"
-                            class="hint-tag"
-                            data-keyword="Security Officer"
+                            class="button small"
+                            style="flex:1;justify-content:center;padding:9px 10px;font-size:12px;"
+                            onclick="var jf=document.getElementById('job-filter');if(jf){jf.value=<?= htmlspecialchars(json_encode($area['teamFilter']), ENT_QUOTES, 'UTF-8') ?>;jf.dispatchEvent(new Event('change'));}document.getElementById('careers-listings')?.scrollIntoView({behavior:'smooth'});"
                         >
-                            Security Officer
+                            View Jobs
                         </button>
-                        <button
-                            type="button"
-                            class="hint-tag"
-                            data-keyword="Supervisor"
+                        <a
+                            href="<?= BASE_URL ?>/career_area.html?area=<?= e($area["slug"]) ?>"
+                            class="button small dark"
+                            style="flex:1;justify-content:center;padding:9px 10px;font-size:12px;background:#fff;color:#0d2233;border:1px solid #0d2233;"
                         >
-                            Supervisor
-                        </button>
-                        <button
-                            type="button"
-                            class="hint-tag"
-                            data-keyword="Facility"
-                        >
-                            Facility Support
-                        </button>
+                            Learn More
+                        </a>
                     </div>
-                </div>
-            </div>
+                </article>
+            <?php endforeach; ?>
         </div>
     </section>
 
@@ -353,14 +361,12 @@ require __DIR__ . '/includes/navbar.php';
                     <?php endif; ?>
 
                     <div class="featured-job-actions">
-                        <button
-                            type="button"
+                        <a
                             class="job-btn-secondary view-details-btn"
-                            data-role-id="<?= $role['roleId'] ?>"
-                            aria-haspopup="dialog"
+                            href="<?= BASE_URL ?>/job.html?slug=<?= e($role['slug']) ?>"
                         >
                             View Details
-                        </button>
+                        </a>
 
                         <a
                             class="button dark job-btn-primary"

@@ -11,9 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const cityInput = document.getElementById('search-location-input');
     const cityDatalist = document.getElementById('careers-city-list');
     const teamFilter = document.getElementById('job-filter');
-    const jobCards = Array.from(document.querySelectorAll('#careers-listings .job-row, .job-card'));
-    const emptyState = document.getElementById('jobs-empty-state');
-    const countEl = document.getElementById('jobs-count-text');
+    const jobCards = Array.from(document.querySelectorAll('#careers-listings .featured-job-card, #careers-listings .job-row, .job-card'));
+    const emptyState = document.getElementById('no-roles-card');
+    const countEl = document.getElementById('job-count');
 
     // Location hierarchy derived from ONN's job data (no external API key required)
     const LOCATION_DATA = {
@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const syncUrlParams = () => {
         const params = new URLSearchParams();
+        if (teamFilter && teamFilter.value !== 'all') params.set('team', teamFilter.value);
         if (roleSelect && roleSelect.value !== 'all') params.set('role', roleSelect.value);
         if (keywordInput && keywordInput.value.trim()) params.set('q', keywordInput.value.trim());
         if (countrySelect && countrySelect.value) params.set('country', countrySelect.value);
@@ -87,6 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (emptyState) emptyState.style.display = visible === 0 ? 'block' : 'none';
         if (countEl) countEl.textContent = `Showing ${visible} of ${jobCards.length} sample roles`;
         syncUrlParams();
+        const currentQs = window.location.search.replace(/^\?/, '');
+        document.querySelectorAll('.view-details-btn[href]').forEach((a) => {
+            const base = a.getAttribute('href').split('&team=')[0].split('&q=')[0].split('&role=')[0];
+            a.setAttribute('href', currentQs ? `${base}&${currentQs}` : base);
+        });
     };
 
     if (countrySelect) {
@@ -131,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Restore filters from URL query params on load/refresh
     const initParams = new URLSearchParams(window.location.search);
+    if (teamFilter && initParams.get('team')) teamFilter.value = initParams.get('team');
     if (countrySelect && initParams.get('country')) countrySelect.value = initParams.get('country');
     populateStates(countrySelect?.value || 'India');
     if (stateSelect && initParams.get('state')) stateSelect.value = initParams.get('state');

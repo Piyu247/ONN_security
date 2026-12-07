@@ -145,6 +145,9 @@ return [
         [
             'id' => 0,
             'roleId' => 0,
+            'slug' => 'security-officer',
+            'tier' => 'worker',
+            'shift' => 'Rotational shifts (day / night)',
             'team' => "Guarding",
             'teamLabel' => "Guarding · SAMPLE ROLE",
             'name' => "Security Officer",
@@ -165,6 +168,9 @@ return [
         [
             'id' => 1,
             'roleId' => 1,
+            'slug' => 'security-supervisor',
+            'tier' => 'supervisor_sales',
+            'shift' => 'Day / Rotational shift',
             'team' => "Supervision",
             'teamLabel' => "Supervision · SAMPLE ROLE",
             'name' => "Security Supervisor",
@@ -185,6 +191,9 @@ return [
         [
             'id' => 2,
             'roleId' => 2,
+            'slug' => 'facility-support-associate',
+            'tier' => 'worker',
+            'shift' => 'Day shift (standard site hours)',
             'team' => "Site support",
             'teamLabel' => "Site support · SAMPLE ROLE",
             'name' => "Facility Support Associate",

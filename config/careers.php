@@ -12,65 +12,77 @@ declare(strict_types=1);
 return [
     'careerCategories' => [
         [
-            'id' => "guarding",
-            'title' => "Security & Guarding",
-            'description' => "Front-line security officers, gate access controllers and premises protection personnel across commercial and industrial facilities.",
-            'image' => MEDIA_PATH . "/guard-poster.jpg",
-            'imageAlt' => "Uniformed ONN security guard on active duty",
-            'searchKeyword' => "Security Officer",
-            'teamFilter' => "Guarding",
-            'requiresConfirmation' => false
+            'slug' => 'security-guarding',
+            'title' => 'Security & Guarding',
+            'teamFilter' => 'Guarding',
+            'image' => 'guard-poster.jpg',
+            'description' => 'Front-line access control, patrolling, and site vigilance.',
+            'overview' => 'Front-line uniformed personnel protecting commercial, industrial, and residential premises.',
+            'exampleRoles' => ['Security Officer', 'Access Control Guard', 'Patrol Guard']
         ],
         [
-            'id' => "supervision",
-            'title' => "Security Supervision",
-            'description' => "Shift leaders, site supervisors and field operations officers managing daily briefings, guard discipline and handover reporting.",
-            'image' => MEDIA_PATH . "/team.jpg",
-            'imageAlt' => "Security operations team and supervisory lead",
-            'searchKeyword' => "Supervisor",
-            'teamFilter' => "Supervision",
-            'requiresConfirmation' => false
+            'slug' => 'security-supervision',
+            'title' => 'Security Supervision',
+            'teamFilter' => 'Supervision',
+            'image' => 'team.jpg',
+            'description' => 'Shift coordination, guard briefings, and site reporting.',
+            'overview' => 'Field and site supervisors overseeing guard deployment, handovers, and client communication.',
+            'exampleRoles' => ['Security Supervisor', 'Field Supervisor', 'Shift Lead']
         ],
         [
-            'id' => "facility-support",
-            'title' => "Facility Management",
-            'description' => "Premises support associates, housekeeping teams and site coordinators maintaining clean, well-managed client environments.",
-            'image' => MEDIA_PATH . "/office-poster.jpg",
-            'imageAlt' => "Facility management and premises support associate at work",
-            'searchKeyword' => "Facility",
-            'teamFilter' => "Site support",
-            'requiresConfirmation' => false
+            'slug' => 'facility-operations',
+            'title' => 'Facility Operations',
+            'teamFilter' => 'Site support',
+            'image' => 'office-poster.jpg',
+            'description' => 'Routine premises upkeep and day-to-day operational support.',
+            'overview' => 'Supporting smooth daily operations across offices, plants, and commercial campuses.',
+            'exampleRoles' => ['Facility Support Associate', 'Site Coordinator']
         ],
         [
-            'id' => "electronic-security",
-            'title' => "Electronic Security & CCTV",
-            'description' => "Control room operators, CCTV monitoring specialists and electronic access-control system maintenance technicians.",
-            'image' => MEDIA_PATH . "/security-poster.jpg",
-            'imageAlt' => "Electronic surveillance and control monitoring equipment",
-            'searchKeyword' => "Electronic",
-            'teamFilter' => "all",
-            'requiresConfirmation' => true
+            'slug' => 'housekeeping-site-support',
+            'title' => 'Housekeeping & Site Support',
+            'teamFilter' => 'Site support',
+            'image' => 'tier1-worker.jpg',
+            'description' => 'Cleanliness, workplace hygiene, and general helper duties.',
+            'overview' => 'Dedicated housekeeping, cleaning, and helper teams maintaining safe, clean workplaces.',
+            'exampleRoles' => ['Housekeeping Staff', 'Cleaner', 'Site Helper']
         ],
         [
-            'id' => "event-security",
-            'title' => "Event & Personal Security",
-            'description' => "Security marshals, crowd control coordinators, VIP escort and protocol personnel for high-profile gatherings and corporate events.",
-            'image' => MEDIA_PATH . "/guards-wide.jpg",
-            'imageAlt' => "Coordinated security personnel formation for event deployment",
-            'searchKeyword' => "Event",
-            'teamFilter' => "all",
-            'requiresConfirmation' => true
+            'slug' => 'electronic-security-cctv',
+            'title' => 'Electronic Security & CCTV',
+            'teamFilter' => 'Electronic',
+            'image' => 'security-poster.jpg',
+            'description' => 'Surveillance monitoring, access systems, and maintenance.',
+            'overview' => 'Technical and monitoring roles supporting CCTV, biometric access, and alarm systems.',
+            'exampleRoles' => ['CCTV Operator', 'Access Control Technician']
         ],
         [
-            'id' => "operations-support",
-            'title' => "Operations & Corporate Support",
-            'description' => "Branch administration, recruitment coordination, client relationship management and operational logistics personnel.",
-            'image' => MEDIA_PATH . "/other.jpg",
-            'imageAlt' => "ONN Security operational leadership and administration team",
-            'searchKeyword' => "Operations",
-            'teamFilter' => "all",
-            'requiresConfirmation' => true
-        ]
+            'slug' => 'event-security',
+            'title' => 'Event Security',
+            'teamFilter' => 'Events',
+            'image' => 'guards-wide.jpg',
+            'description' => 'Crowd management, entry screening, and venue safety.',
+            'overview' => 'Short-term and scheduled security support for corporate gatherings and public events.',
+            'exampleRoles' => ['Event Marshal', 'Venue Access Guard']
+        ],
+        [
+            'slug' => 'personal-protection',
+            'title' => 'Personal Protection',
+            'teamFilter' => 'Protection',
+            'image' => 'other.jpg',
+            'description' => 'Dedicated escort and executive protection assignments.',
+            'overview' => 'Specialized close-protection personnel for executives and VIP movements.',
+            'exampleRoles' => ['Personal Security Officer', 'Escort Guard']
+        ],
+        [
+            'slug' => 'operations-corporate-support',
+            'title' => 'Operations & Corporate Support',
+            'teamFilter' => 'Corporate',
+            'image' => 'tier3-management.jpg',
+            'description' => 'Branch management, client coordination, and administration.',
+            'overview' => 'Management and office roles driving operations, compliance, and client service.',
+            'exampleRoles' => ['Branch Manager', 'Operations Manager']
+        ],
     ],
 
     'employeeStoryCards' => [

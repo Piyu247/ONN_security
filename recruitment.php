@@ -11,6 +11,17 @@ $pageDescription = 'Apply for worker, supervisory, sales and management roles wi
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 $isHi = currentLang() === 'hi';
+
+$companyData = require __DIR__ . '/config/company.php';
+$sampleRoles = $companyData['sampleRoles'] ?? [];
+$roleParam = trim($_GET['role'] ?? '');
+$selectedRole = null;
+foreach ($sampleRoles as $r) {
+    if (($r['slug'] ?? '') === $roleParam || ($roleParam !== '' && (string)($r['roleId'] ?? '') === $roleParam)) {
+        $selectedRole = $r;
+        break;
+    }
+}
 ?>
 
 <style>
@@ -85,6 +96,11 @@ $isHi = currentLang() === 'hi';
             <div class="eyebrow"><?= e(t('recruitment_eyebrow')) ?></div>
             <h1><?= e(t('rec_hero_title')) ?></h1>
             <p><?= e(t('rec_hero_sub')) ?></p>
+            <?php if ($selectedRole): ?>
+                <div style="margin-top:12px;display:inline-block;padding:8px 14px;background:#f4f5f3;border-left:3px solid var(--red);font-size:13px;">
+                    Selected role: <strong><?= e($selectedRole['title']) ?></strong> (<?= e($selectedRole['tier'] === 'supervisor_sales' ? 'Tier 2: Supervisor & Sales' : 'Tier 1: Simple Jobs') ?>)
+                </div>
+            <?php endif; ?>
         </div>
     </section>
 
