@@ -127,6 +127,9 @@ return [
     // Three-Tier Recruitment
     'rec_hero_title' => 'Build Your Career with ONN Security',
     'rec_hero_sub' => 'ONN Security offers opportunities across worker, supervisory, sales and management roles.',
+    'quick_app_title' => 'Quick Job Application',
+    'quick_app_sub' => 'Looking for a job? Don\'t have a CV or email address? No problem. Just enter your name and mobile number. Our recruitment team will call you.',
+    'quick_app_btn' => 'Apply Now — Our Team Will Call You',
     't1_badge' => 'TIER 1 · WORKER & SUPPORT STAFF',
     't1_title' => 'Looking for a Job? We\'re Here to Help!',
     't1_sub' => 'Interested in working with ONN Security? Just share your name and mobile number. Our recruitment team will call you and guide you through the next steps.',
