@@ -38,8 +38,8 @@ require __DIR__ . '/includes/navbar.php';
             </h1>
             <p><?= e(t('home_hero_p')) ?></p>
             <div class="actions">
-                <a class="button" href="<?= BASE_URL ?>/contact.html">
-                    <?= e(t('home_hero_cta')) ?> <span>↗</span>
+                <a class="button" href="<?= BASE_URL ?>/contact.html" data-open-appointment="Business / Security Services">
+                    <?= e(t('appt_cta')) ?> <span>↗</span>
                 </a>
                 <a class="text-link" href="<?= BASE_URL ?>/services.html">
                     <?= e(t('home_hero_talk')) ?> <span>↓</span>

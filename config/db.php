@@ -54,6 +54,23 @@ function getOnnDb(): PDO {
         FOREIGN KEY (enquiry_id) REFERENCES enquiries(id)
     )');
 
+    $pdo->exec('CREATE TABLE IF NOT EXISTS appointments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        appointment_uid TEXT NOT NULL UNIQUE,
+        enquiry_type TEXT NOT NULL,
+        name TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        email TEXT NOT NULL,
+        company TEXT NOT NULL DEFAULT "",
+        preferred_date TEXT NOT NULL DEFAULT "",
+        preferred_time TEXT NOT NULL DEFAULT "",
+        meeting_type TEXT NOT NULL DEFAULT "Phone",
+        department TEXT NOT NULL DEFAULT "",
+        message TEXT NOT NULL DEFAULT "",
+        status TEXT NOT NULL DEFAULT "requested",
+        created_at TEXT NOT NULL
+    )');
+
     // Safe column migration for existing local SQLite DBs
     $cols = array_column($pdo->query('PRAGMA table_info(callbacks)')->fetchAll(), 'name');
     foreach ([

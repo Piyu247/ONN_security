@@ -79,6 +79,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
                 <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener" <?= isActiveRoute('careers.php') ?>><?= e(t('nav_careers')) ?> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
                 <a href="<?= BASE_URL ?>/about.html" <?= isActiveRoute('about.php') ?>><?= e(t('nav_about')) ?></a>
                 <a href="tel:+917073528438" class="nav-call-mobile"><?= e(t('nav_call_now')) ?>: +91 7073528438</a>
+                <a href="#appointment-modal" class="nav-call-mobile" data-open-appointment="Appointment with Management"><?= e(t('appt_cta')) ?> ↗</a>
                 <span class="lang-switcher" aria-label="Language switcher" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;">
                     <a href="<?= e(langSwitchUrl('en')) ?>" <?= currentLang() === 'en' ? 'aria-current="true" style="color:var(--red);"' : '' ?>>English</a>
                     <span aria-hidden="true" style="color:#94a3b8;">|</span>
@@ -90,8 +91,8 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
                 <a class="button small dark" href="tel:+917073528438" title="Call ONN Security (number to be confirmed before launch)">
                     <?= e(t('nav_call_now')) ?>
                 </a>
-                <a class="button small" href="<?= BASE_URL ?>/contact.html?mode=callback#enquiry" data-open-enquiry-popup="callback">
-                    <?= e(t('nav_request_callback')) ?> <span>↗</span>
+                <a class="button small" href="<?= BASE_URL ?>/contact.html?mode=callback#enquiry" data-open-appointment="Business / Security Services">
+                    <?= e(t('appt_cta')) ?> <span>↗</span>
                 </a>
             </div>
 

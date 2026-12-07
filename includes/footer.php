@@ -60,5 +60,6 @@ $company = $companyData['company'] ?? [];
 
     <?php require __DIR__ . '/floating_contact.php'; ?>
     <?php require __DIR__ . '/enquiry_popup.php'; ?>
+    <?php require __DIR__ . '/appointment_modal.php'; ?>
     <?php require __DIR__ . '/language_modal.php'; ?>
 

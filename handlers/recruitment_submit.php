@@ -2,120 +2,114 @@
 declare(strict_types=1);
 
 /**
- * Recruitment Application Handler
+ * Three-Tier Recruitment Application Handler
  */
 
 require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../config/lang.php';
 require_once __DIR__ . '/csrf.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['success' => false, 'error' => 'Method not allowed']);
+    echo json_encode(['success' => false, 'error' => t('err_method')]);
     exit;
 }
 
-$token = $_POST['csrf_token'] ?? '';
-if (!validateCsrfToken($token)) {
+if (!validateCsrfToken($_POST['csrf_token'] ?? '')) {
     http_response_code(403);
-    echo json_encode(['success' => false, 'error' => 'Invalid or expired session token. Please refresh the page.']);
+    echo json_encode(['success' => false, 'error' => t('err_csrf')]);
     exit;
 }
 
-// Honeypot check
 if (!empty($_POST['website_hp'])) {
-    echo json_encode(['success' => true, 'message' => 'Application submitted.']);
+    echo json_encode(['success' => true, 'message' => t('t1_success')]);
     exit;
 }
 
-$roleIndex = isset($_POST['role']) ? (int)$_POST['role'] : 0;
+$tier = $_POST['tier'] ?? 'worker';
+if (!in_array($tier, ['worker', 'supervisor_sales', 'management'], true)) {
+    $tier = 'worker';
+}
+
 $fullName = trim($_POST['full_name'] ?? '');
-$email = trim($_POST['email'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$position = trim($_POST['position'] ?? 'General');
 $city = trim($_POST['city'] ?? '');
-$experience = trim($_POST['experience'] ?? 'New to the field');
-$consent = isset($_POST['consent']) && ($_POST['consent'] === '1' || $_POST['consent'] === 'on' || $_POST['consent'] === 'true');
 
 if (empty($fullName) || strlen($fullName) > 100) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Please provide a valid full name.']);
+    echo json_encode(['success' => false, 'error' => t('err_name')]);
     exit;
 }
 
-if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+$phoneDigits = preg_replace('/\D/', '', $phone);
+if (strlen($phoneDigits) < 10 || strlen($phoneDigits) > 15) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Please provide a valid email address.']);
+    echo json_encode(['success' => false, 'error' => t('err_mobile')]);
     exit;
 }
 
-if (empty($phone) || !preg_match('/^[+0-9 ()\-]{7,20}$/', $phone)) {
-    http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Please provide a valid phone number.']);
-    exit;
-}
-
-if (empty($city) || strlen($city) > 80) {
-    http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Please provide your city.']);
-    exit;
-}
-
-if (!$consent) {
-    http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Please agree to the demonstration consent.']);
-    exit;
-}
-
-$uploadedFilename = 'None';
-if (!empty($_FILES['cv']) && $_FILES['cv']['error'] !== UPLOAD_ERR_NO_FILE) {
-    $file = $_FILES['cv'];
-    if ($file['error'] !== UPLOAD_ERR_OK) {
+if ($tier !== 'worker') {
+    if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         http_response_code(422);
-        echo json_encode(['success' => false, 'error' => 'File upload error occurred.']);
+        echo json_encode(['success' => false, 'error' => t('err_email')]);
         exit;
     }
+}
 
-    if ($file['size'] > 5 * 1024 * 1024) {
+$saveUpload = function (string $field, array $allowedExts, bool $required): ?string {
+    if (empty($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
+        if ($required) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'error' => 'Please upload the required document (' . implode('/', $allowedExts) . ').']);
+            exit;
+        }
+        return null;
+    }
+    $file = $_FILES[$field];
+    if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 5 * 1024 * 1024) {
         http_response_code(422);
-        echo json_encode(['success' => false, 'error' => 'File size exceeds 5 MB limit.']);
+        echo json_encode(['success' => false, 'error' => 'File upload failed or exceeds 5 MB limit.']);
         exit;
     }
-
     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-    $allowed = ['pdf', 'doc', 'docx'];
-    if (!in_array($ext, $allowed, true)) {
+    if (!in_array($ext, $allowedExts, true)) {
         http_response_code(422);
-        echo json_encode(['success' => false, 'error' => 'Select a PDF, DOC or DOCX file up to 5 MB.']);
+        echo json_encode(['success' => false, 'error' => 'Invalid file type. Allowed: ' . implode(', ', $allowedExts)]);
         exit;
     }
+    $uploadDir = __DIR__ . '/../uploads/recruitment';
+    if (!is_dir($uploadDir)) {
+        @mkdir($uploadDir, 0750, true);
+    }
+    $safeName = bin2hex(random_bytes(12)) . '.' . $ext;
+    @move_uploaded_file($file['tmp_name'], $uploadDir . '/' . $safeName);
+    return $safeName;
+};
 
-    $uploadedFilename = basename($file['name']);
+if ($tier !== 'worker') {
+    $saveUpload('cv', ['pdf', 'doc', 'docx'], true);
+    $saveUpload('salary_slip', ['pdf', 'jpg', 'jpeg', 'png'], false);
+    $saveUpload('supporting_doc', ['pdf', 'jpg', 'jpeg', 'png'], false);
 }
 
-// Log application safely
 $logDir = __DIR__ . '/../data';
 if (!is_dir($logDir)) {
     @mkdir($logDir, 0755, true);
 }
-$logFile = $logDir . '/applications.log';
-$entry = sprintf(
-    "[%s] IP: %s | Role: %d | Name: %s | Email: %s | Phone: %s | City: %s | Exp: %s | CV: %s\n",
-    date('c'),
-    $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN',
-    $roleIndex,
-    $fullName,
-    $email,
-    $phone,
-    $city,
-    $experience,
-    $uploadedFilename
+@file_put_contents(
+    $logDir . '/applications.log',
+    sprintf("[%s] tier=%s | position=%s | city=%s\n", gmdate('c'), $tier, $position, $city),
+    FILE_APPEND | LOCK_EX
 );
-@file_put_contents($logFile, $entry, FILE_APPEND | LOCK_EX);
 
 echo json_encode([
     'success' => true,
-    'message' => 'Demo completed. No application or CV was submitted or stored.'
+    'tier' => $tier,
+    'position' => $position,
+    'message' => t('t1_success')
 ]);
 exit;
-

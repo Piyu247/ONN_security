@@ -342,3 +342,78 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+// 5. Appointment & Business Enquiry Modal
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("appointment-modal");
+    const closeBtn = document.getElementById("appointment-modal-close");
+    const form = document.getElementById("appointment-form");
+    const typeSelect = document.getElementById("appt-enquiry-type");
+    const submitBtn = document.getElementById("appt-submit-btn");
+    const statusEl = document.getElementById("appt-form-status");
+    if (!modal || !form) return;
+
+    let lastFocus = null;
+    const openModal = (presetType) => {
+        lastFocus = document.activeElement;
+        if (presetType && typeSelect) {
+            for (const opt of typeSelect.options) {
+                if (opt.value === presetType) {
+                    typeSelect.value = presetType;
+                    break;
+                }
+            }
+        }
+        if (!modal.open) modal.showModal();
+        document.getElementById("appt-name")?.focus();
+    };
+
+    const closeModal = () => {
+        if (modal.open) modal.close();
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    };
+
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+    document.querySelectorAll("[data-open-appointment]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+            e.preventDefault();
+            openModal(el.getAttribute("data-open-appointment") || "");
+        });
+    });
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (statusEl) {
+            statusEl.style.display = "block";
+            statusEl.style.color = "var(--navy)";
+            statusEl.textContent = "Submitting appointment request...";
+        }
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+            const res = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: { "Accept": "application/json" }
+            });
+            const data = await res.json();
+            if (statusEl) {
+                if (res.ok && data.success) {
+                    statusEl.style.color = "var(--navy)";
+                    statusEl.textContent = data.message;
+                } else {
+                    statusEl.style.color = "var(--red)";
+                    statusEl.textContent = data.error || "Unable to submit request.";
+                }
+            }
+        } catch (_) {
+            if (statusEl) {
+                statusEl.style.color = "var(--red)";
+                statusEl.textContent = "Unable to submit request right now. Please call us directly.";
+            }
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+        }
+    });
+});
