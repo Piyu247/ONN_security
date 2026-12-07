@@ -31,23 +31,23 @@ require __DIR__ . '/includes/navbar.php';
         <div class="hero-shade"></div>
         <div class="wrap hero-inner">
             <div class="eyebrow light">
-                <span></span> PEOPLE. PREPARED. PROTECTION.
+                <span></span> <?= e(t('home_eyebrow')) ?>
             </div>
             <h1>
-                Confidence.<br>At every <em>step</em>
+                <?= e(t('home_h1_line1')) ?><br><?= e(t('home_h1_line2')) ?><em><?= e(t('home_h1_em')) ?></em>
             </h1>
-            <p>Security is personal. Bring people, premises and peace of mind together with ONN.</p>
+            <p><?= e(t('home_hero_p')) ?></p>
             <div class="actions">
                 <a class="button" href="<?= BASE_URL ?>/contact.html">
-                    Discuss your requirements <span>↗</span>
+                    <?= e(t('home_hero_cta')) ?> <span>↗</span>
                 </a>
                 <a class="text-link" href="<?= BASE_URL ?>/services.html">
-                    Explore our solutions <span>↓</span>
+                    <?= e(t('home_hero_talk')) ?> <span>↓</span>
                 </a>
             </div>
         </div>
-        <div class="side-label">ALWAYS MOVING FORWARD.</div>
-        <span class="stock-caption">Illustrative stock footage · Not an ONN site</span>
+        <div class="side-label"><?= e(t('home_side_label')) ?></div>
+        <span class="stock-caption"><?= e(t('home_stock_caption')) ?></span>
     </section>
 
     <!-- Phase 2: Group Facts and Figures with India Map -->
@@ -57,17 +57,17 @@ require __DIR__ . '/includes/navbar.php';
     <section class="section wrap" id="solutions">
         <div class="section-heading reveal">
             <div>
-                <div class="eyebrow">01 / OUR SOLUTIONS</div>
-                <h2>Our services.</h2>
+                <div class="eyebrow"><?= e(t('home_solutions_eyebrow')) ?></div>
+                <h2><?= e(t('home_solutions_h2')) ?></h2>
             </div>
         </div>
         <div class="solution-grid reveal">
             <div class="solution-visual">
                 <img alt="ONN security team standing together" loading="lazy" src="<?= MEDIA_PATH ?>/other.jpg">
                 <div>
-                    <span>HUMAN VIGILANCE</span>
+                    <span><?= e(t('home_solutions_badge')) ?></span>
                     <h3>
-                        A visible presence.<br>A considered approach.
+                        <?= e(t('home_solutions_h3_1')) ?><br><?= e(t('home_solutions_h3_2')) ?>
                     </h3>
                 </div>
             </div>

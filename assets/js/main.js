@@ -247,7 +247,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Visible-time tracker (pauses when tab is hidden)
+    // Visible-time tracker (pauses when tab is hidden or language modal is open)
+    const langModal = document.getElementById("onn-lang-modal");
     const path = window.location.pathname;
     const isHomepage = (path === "/" || path === "/index.html" || path === "/index.php");
     const isCareers = (path === "/careers.html" || path === "/careers.php");
@@ -256,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let alreadySeen = false;
     try { alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) {}
 
-    if ((isHomepage || isCareers) && !alreadySeen) {
+    if ((isHomepage || isCareers) && !alreadySeen && !langModal) {
         let visibleMs = 0;
         let firstShown = false;
         let secondShown = false;
