@@ -88,7 +88,7 @@ $isHi = currentLang() === 'hi';
         </div>
     </section>
 
-    <section class="wrap section" aria-label="Three-Tier Recruitment">
+    <section id="three-tiers" class="wrap section" aria-label="Three-Tier Recruitment">
         <!-- Quick Job Application (Entry Point into Tier 1) -->
         <div class="rec-quick-banner">
             <div style="max-width:660px;">
@@ -127,23 +127,15 @@ $isHi = currentLang() === 'hi';
                         <label for="t1-phone" style="font-size:14px;font-weight:700;"><?= $isHi ? 'मोबाइल नंबर (+91) *' : 'Mobile Number (+91) *' ?></label>
                         <input id="t1-phone" name="phone" type="tel" required placeholder="<?= $isHi ? '10-अंकीय मोबाइल नंबर' : '10-digit mobile number' ?>" style="padding:14px;font-size:16px;margin-bottom:12px;">
 
-                        <div class="form-row">
-                            <div>
-                                <label for="t1-cat" style="font-size:13px;"><?= $isHi ? 'नौकरी का प्रकार (वैकल्पिक)' : 'Job Type (optional)' ?></label>
-                                <select id="t1-cat" name="position" style="padding:12px;font-size:15px;">
-                                    <option value="Security Guard / Watchman"><?= $isHi ? 'सिक्योरिटी गार्ड / चौकीदार' : 'Security Guard / Watchman' ?></option>
-                                    <option value="Housekeeping"><?= $isHi ? 'हाउसकीपिंग' : 'Housekeeping' ?></option>
-                                    <option value="Cleaner"><?= $isHi ? 'सफाईकर्मी (क्लीनर)' : 'Cleaner' ?></option>
-                                    <option value="Helper"><?= $isHi ? 'हेल्पर' : 'Helper' ?></option>
-                                    <option value="Machine Operator"><?= $isHi ? 'मशीन ऑपरेटर' : 'Machine Operator' ?></option>
-                                    <option value="Other Worker"><?= $isHi ? 'अन्य वर्कर' : 'Other Worker' ?></option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="t1-city" style="font-size:13px;"><?= $isHi ? 'पसंदीदा शहर / स्थान (वैकल्पिक)' : 'Preferred Location (optional)' ?></label>
-                                <input id="t1-city" name="city" placeholder="<?= $isHi ? 'जैसे: पुणे' : 'e.g. Pune' ?>" style="padding:12px;font-size:15px;">
-                            </div>
-                        </div>
+                        <label for="t1-cat" style="font-size:13px;"><?= $isHi ? 'नौकरी का प्रकार (वैकल्पिक)' : 'Job Type (optional)' ?></label>
+                        <select id="t1-cat" name="position" style="padding:12px;font-size:15px;margin-bottom:12px;">
+                            <option value="Security Guard / Watchman"><?= $isHi ? 'सिक्योरिटी गार्ड / चौकीदार' : 'Security Guard / Watchman' ?></option>
+                            <option value="Housekeeping"><?= $isHi ? 'हाउसकीपिंग' : 'Housekeeping' ?></option>
+                            <option value="Cleaner"><?= $isHi ? 'सफाईकर्मी (क्लीनर)' : 'Cleaner' ?></option>
+                            <option value="Helper"><?= $isHi ? 'हेल्पर' : 'Helper' ?></option>
+                            <option value="Machine Operator"><?= $isHi ? 'मशीन ऑपरेटर' : 'Machine Operator' ?></option>
+                            <option value="Other"><?= $isHi ? 'अन्य' : 'Other' ?></option>
+                        </select>
 
                         <button type="submit" class="button" style="width:100%;justify-content:center;padding:16px;font-size:15px;margin-top:8px;">
                             <?= e(t('t1_btn')) ?> <span>↗</span>

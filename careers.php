@@ -62,15 +62,7 @@ require __DIR__ . '/includes/navbar.php';
                     <span class="hero-pill">Pan-India Deployment</span>
                 </div>
 
-                <div style="margin-top:18px;max-width:280px;">
-                    <label for="explore-roles-select" style="display:block;font-size:11px;font-weight:700;letter-spacing:1px;color:#cbd7df;margin-bottom:6px;text-transform:uppercase;">Explore Roles</label>
-                    <select id="explore-roles-select" class="job-filter-select" style="width:100%;padding:10px 12px;background:#fff;color:#0d2233;border:1px solid #dbe1e4;font-weight:600;">
-                        <option value="">Select a role to view...</option>
-                        <?php foreach ($sampleRoles as $r): ?>
-                            <option value="<?= e($r['title']) ?>"><?= e($r['title']) ?> (<?= e($r['team']) ?>)</option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
+                <div style="margin-top:20px;"><a class="button" href="<?= BASE_URL ?>/recruitment.html#three-tiers"><?= e(t("home_hero_talk")) ?> <span>↗</span></a></div>
             </div>
 
             <!-- Prominent Job Search Interface (Inside / Anchored to Hero) -->

@@ -41,8 +41,8 @@ require __DIR__ . '/includes/navbar.php';
                 <a class="button" href="<?= BASE_URL ?>/contact.html" data-open-appointment="Business / Security Services">
                     <?= e(t('appt_cta')) ?> <span>↗</span>
                 </a>
-                <a class="text-link" href="<?= BASE_URL ?>/services.html">
-                    <?= e(t('home_hero_talk')) ?> <span>↓</span>
+                <a class="text-link" href="<?= BASE_URL ?>/recruitment.html#three-tiers">
+                    <?= e(t('home_hero_talk')) ?> <span>↗</span>
                 </a>
             </div>
         </div>
