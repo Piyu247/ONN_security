@@ -32,20 +32,20 @@ $whatsapp = $companyData['company']['whatsapp'] ?? '+917073528438';
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
         <div>
             <div style="font-size:9px;font-weight:700;letter-spacing:1.4px;color:#c82f40;margin-bottom:2px;">ONN SECURITY</div>
-            <h2 id="enquiry-popup-title" style="font-size:18px;line-height:1.2;margin:0;">How can ONN help?</h2>
+            <h2 id="enquiry-popup-title" style="font-size:18px;line-height:1.2;margin:0;"><?= e(t('popup_heading')) ?></h2>
         </div>
         <button type="button" id="enquiry-popup-close" aria-label="Close enquiry popup" style="background:none;border:1px solid #dbe1e4;width:30px;height:30px;font-size:16px;line-height:1;color:#0d2233;flex-shrink:0;">×</button>
     </div>
 
     <div id="popup-action-buttons" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <button type="button" class="button small" data-popup-action="callback" style="padding:9px 14px;font-size:12px;">
-            Call me back
+            <?= e(t('popup_call_me_back')) ?>
         </button>
         <button type="button" id="popup-write-action" data-popup-action="enquiry" style="display:none;padding:9px 12px;font-size:12px;font-weight:600;background:#f4f5f3;color:#0d2233;border:1px solid #cfd6da;">
-            Tell us what you need
+            <?= e(t('popup_write_to_us')) ?>
         </button>
         <a href="tel:<?= e($whatsapp) ?>" style="font-size:12px;font-weight:600;color:#0d2233;text-decoration:underline;margin-left:auto;">
-            Call Now
+            <?= e(t('nav_call_now')) ?>
         </a>
     </div>
 

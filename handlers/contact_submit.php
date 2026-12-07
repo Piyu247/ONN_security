@@ -9,6 +9,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../config/lang.php';
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/csrf.php';
 
@@ -173,8 +174,8 @@ try {
         'enquiry_id' => $enquiryUid,
         'callback_status' => ($callbackRequested === 1) ? 'pending' : null,
         'message' => ($callbackRequested === 1)
-            ? 'Callback request saved (Ref: ' . $enquiryUid . '). Status: pending.'
-            : 'Enquiry saved (Ref: ' . $enquiryUid . ').'
+            ? t('msg_callback_saved', ['ref' => $enquiryUid])
+            : t('msg_enquiry_saved', ['ref' => $enquiryUid])
     ]);
     exit;
 } catch (Throwable $e) {

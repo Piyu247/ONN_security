@@ -75,18 +75,23 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
                     </div>
                 </details>
 
-                <a href="<?= BASE_URL ?>/products.html" <?= isActiveRoute('products.php') ?>>Products</a>
-                <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener" <?= isActiveRoute('careers.php') ?>>Careers <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-                <a href="<?= BASE_URL ?>/about.html" <?= isActiveRoute('about.php') ?>>About us</a>
-                <a href="tel:+917073528438" class="nav-call-mobile">Call Now: +91 7073528438</a>
+                <a href="<?= BASE_URL ?>/products.html" <?= isActiveRoute('products.php') ?>><?= e(t('nav_products')) ?></a>
+                <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener" <?= isActiveRoute('careers.php') ?>><?= e(t('nav_careers')) ?> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="<?= BASE_URL ?>/about.html" <?= isActiveRoute('about.php') ?>><?= e(t('nav_about')) ?></a>
+                <a href="tel:+917073528438" class="nav-call-mobile"><?= e(t('nav_call_now')) ?>: +91 7073528438</a>
+                <span class="lang-switcher" aria-label="Language switcher" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;">
+                    <a href="<?= e(langSwitchUrl('en')) ?>" <?= currentLang() === 'en' ? 'aria-current="true" style="color:var(--red);"' : '' ?>>English</a>
+                    <span aria-hidden="true" style="color:#94a3b8;">|</span>
+                    <a href="<?= e(langSwitchUrl('hi')) ?>" <?= currentLang() === 'hi' ? 'aria-current="true" style="color:var(--red);"' : '' ?>>हिंदी</a>
+                </span>
             </nav>
 
             <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
                 <a class="button small dark" href="tel:+917073528438" title="Call ONN Security (number to be confirmed before launch)">
-                    Call Now
+                    <?= e(t('nav_call_now')) ?>
                 </a>
                 <a class="button small" href="<?= BASE_URL ?>/contact.html?mode=callback#enquiry" data-open-enquiry-popup="callback">
-                    Request a Callback <span>↗</span>
+                    <?= e(t('nav_request_callback')) ?> <span>↗</span>
                 </a>
             </div>
 

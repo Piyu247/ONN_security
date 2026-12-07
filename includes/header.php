@@ -11,6 +11,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../config/lang.php';
 require_once __DIR__ . '/../handlers/csrf.php';
 $companyConfig = require __DIR__ . '/../config/company.php';
 $servicesConfig = require __DIR__ . '/../config/services.php';
@@ -24,7 +25,7 @@ $description = !empty($pageDescription)
     : 'Security is personal. Bring people, premises and peace of mind together with ONN.';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= currentLang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,7 +44,7 @@ $description = !empty($pageDescription)
     <!-- Fonts & Core Stylesheets -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="<?= CSS_PATH ?>/global.css">
     <link rel="stylesheet" href="<?= CSS_PATH ?>/components.css">

@@ -19,13 +19,13 @@ $company = $companyData['company'] ?? [];
                 </p>
             </div>
             <div>
-                <h4>Explore</h4>
-                <a href="<?= BASE_URL ?>/services.html">Our solutions</a>
-                <a href="<?= BASE_URL ?>/products.html">Security systems</a>
-                <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener">Careers <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-                <a href="<?= BASE_URL ?>/services.html#environments">Service environments</a>
-                <a href="<?= BASE_URL ?>/about.html">About ONN</a>
-                <a href="<?= BASE_URL ?>/contact.html">Contact us</a>
+                <h4><?= e(t('footer_explore')) ?></h4>
+                <a href="<?= BASE_URL ?>/services.html"><?= e(t('footer_solutions')) ?></a>
+                <a href="<?= BASE_URL ?>/products.html"><?= e(t('footer_systems')) ?></a>
+                <a href="<?= BASE_URL ?>/careers.html" target="_blank" rel="noopener"><?= e(t('footer_careers')) ?> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="<?= BASE_URL ?>/services.html#environments"><?= e(t('footer_environments')) ?></a>
+                <a href="<?= BASE_URL ?>/about.html"><?= e(t('footer_about')) ?></a>
+                <a href="<?= BASE_URL ?>/contact.html"><?= e(t('footer_contact')) ?></a>
             </div>
             <div>
                 <h4>Connect</h4>
@@ -54,10 +54,11 @@ $company = $companyData['company'] ?? [];
                     Sources &amp; footage licence
                 </a>
             </span>
-            <a href="<?= BASE_URL ?>/policies.html">Policies &amp; demo information</a>
+            <a href="<?= BASE_URL ?>/policies.html"><?= e(t('footer_policies')) ?></a>
         </div>
     </footer>
 
     <?php require __DIR__ . '/floating_contact.php'; ?>
     <?php require __DIR__ . '/enquiry_popup.php'; ?>
+    <?php require __DIR__ . '/language_modal.php'; ?>
 
