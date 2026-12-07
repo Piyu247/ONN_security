@@ -37,12 +37,12 @@ require __DIR__ . '/includes/navbar.php';
                 <?= e(t('home_h1_line1')) ?><br><?= e(t('home_h1_line2')) ?><em><?= e(t('home_h1_em')) ?></em>
             </h1>
             <p><?= e(t('home_hero_p')) ?></p>
-            <div class="actions">
+            <div class="actions" style="flex-wrap:wrap;gap:14px;">
                 <a class="button" href="<?= BASE_URL ?>/contact.html" data-open-appointment="Business / Security Services">
                     <?= e(t('appt_cta')) ?> <span>↗</span>
                 </a>
-                <a class="text-link" href="<?= BASE_URL ?>/recruitment.html#three-tiers">
-                    <?= e(t('home_hero_talk')) ?> <span>↗</span>
+                <a class="button dark" href="<?= BASE_URL ?>/recruitment.html#three-tiers" style="border:1px solid rgba(255,255,255,0.35);">
+                    <?= e(t('home_hero_talk')) ?> <span>→</span>
                 </a>
             </div>
         </div>
