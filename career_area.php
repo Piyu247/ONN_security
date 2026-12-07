@@ -44,7 +44,7 @@ require __DIR__ . '/includes/navbar.php';
                 <h1><?= e($area['title']) ?></h1>
                 <p><?= e($area['overview'] ?? $area['description']) ?></p>
                 <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;">
-                    <a class="button" href="<?= BASE_URL ?>/careers.html?team=<?= urlencode($area['teamFilter']) ?>#careers-listings">
+                    <a class="button" href="<?= BASE_URL ?>/careers.html?area=<?= e($area['slug']) ?>#careers-listings">
                         View Jobs in this Area <span>→</span>
                     </a>
                     <a class="button dark" href="<?= BASE_URL ?>/careers.html" style="background:#fff;color:#0d2233;border:1px solid #0d2233;">

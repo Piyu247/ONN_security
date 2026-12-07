@@ -48,8 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    let activeArea = 'all';
+
     const syncUrlParams = () => {
         const params = new URLSearchParams();
+        if (activeArea && activeArea !== 'all') params.set('area', activeArea);
         if (teamFilter && teamFilter.value !== 'all') params.set('team', teamFilter.value);
         if (roleSelect && roleSelect.value !== 'all') params.set('role', roleSelect.value);
         if (keywordInput && keywordInput.value.trim()) params.set('q', keywordInput.value.trim());
@@ -72,9 +75,11 @@ document.addEventListener('DOMContentLoaded', () => {
         jobCards.forEach((card) => {
             const text = (card.textContent || '').toLowerCase();
             const cardTeam = (card.getAttribute('data-team') || '').toLowerCase();
+            const cardArea = (card.getAttribute('data-area') || '').toLowerCase();
             const cardLoc = (card.getAttribute('data-location') || text).toLowerCase();
 
             let match = true;
+            if (activeArea && activeArea !== 'all' && cardArea !== activeArea.toLowerCase()) match = false;
             if (selectedRole !== 'all' && !text.includes(selectedRole)) match = false;
             if (teamVal !== 'all' && cardTeam !== teamVal) match = false;
             if (kw && !text.includes(kw)) match = false;
@@ -137,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Restore filters from URL query params on load/refresh
     const initParams = new URLSearchParams(window.location.search);
+    if (initParams.get('area')) activeArea = initParams.get('area');
     if (teamFilter && initParams.get('team')) teamFilter.value = initParams.get('team');
     if (countrySelect && initParams.get('country')) countrySelect.value = initParams.get('country');
     populateStates(countrySelect?.value || 'India');

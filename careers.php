@@ -142,7 +142,7 @@ require __DIR__ . '/includes/navbar.php';
             <?php foreach ($careerCategories as $area):
                 $areaCount = 0;
                 foreach ($sampleRoles as $sr) {
-                    if (strcasecmp($sr["team"] ?? "", $area["teamFilter"] ?? "") === 0) {
+                    if (($sr["areaSlug"] ?? "") === ($area["slug"] ?? "")) {
                         $areaCount++;
                     }
                 }
@@ -159,14 +159,13 @@ require __DIR__ . '/includes/navbar.php';
                         </div>
                     </div>
                     <div style="padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap;">
-                        <button
-                            type="button"
+                        <a
+                            href="<?= BASE_URL ?>/careers.html?area=<?= e($area["slug"]) ?>#careers-listings"
                             class="button small"
                             style="flex:1;justify-content:center;padding:9px 10px;font-size:12px;"
-                            onclick="var jf=document.getElementById('job-filter');if(jf){jf.value=<?= htmlspecialchars(json_encode($area['teamFilter']), ENT_QUOTES, 'UTF-8') ?>;jf.dispatchEvent(new Event('change'));}document.getElementById('careers-listings')?.scrollIntoView({behavior:'smooth'});"
                         >
                             View Jobs
-                        </button>
+                        </a>
                         <a
                             href="<?= BASE_URL ?>/career_area.html?area=<?= e($area["slug"]) ?>"
                             class="button small dark"
@@ -308,7 +307,7 @@ require __DIR__ . '/includes/navbar.php';
                 <article
                     class="featured-job-card"
                     data-role-id="<?= $role['roleId'] ?>"
-                    data-team="<?= e($role['team']) ?>"
+                    data-team="<?= e($role['team']) ?>" data-area="<?= e($role['areaSlug'] ?? '') ?>"
                     data-title="<?= e($role['title']) ?>"
                     data-location="<?= e($role['location']) ?>"
                     data-desc="<?= e($role['description']) ?>"

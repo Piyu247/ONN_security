@@ -19,7 +19,7 @@ foreach ($sampleRoles as $r) {
 }
 
 $backParams = [];
-foreach (['team', 'q', 'role', 'country', 'state', 'city'] as $k) {
+foreach (['area', 'team', 'q', 'role', 'country', 'state', 'city'] as $k) {
     if (!empty($_GET[$k])) {
         $backParams[$k] = $_GET[$k];
     }
