@@ -44,10 +44,10 @@ function formatIndianNumberPhp(float|int $num): string {
             
             <!-- Header -->
             <div class="facts-header-block">
-                <div class="eyebrow">NATIONAL FOOTPRINT &amp; SCALE</div>
-                <h2 class="facts-title">Group Facts and Figures</h2>
+                <div class="eyebrow"><?= e(t('facts_eyebrow')) ?></div>
+                <h2 class="facts-title"><?= e(t('facts_title')) ?></h2>
                 <p class="facts-desc">
-                    Pan-India presence, operational depth and disciplined service deployment.
+                    <?= e(t('facts_desc')) ?>
                 </p>
             </div>
 

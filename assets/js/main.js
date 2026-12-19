@@ -341,6 +341,30 @@ document.addEventListener("DOMContentLoaded", () => {
             if (submitBtn) submitBtn.disabled = false;
         }
     });
+
+    // Homepage 12-Service Category Filter
+    const homeFilterBtns = document.querySelectorAll('[data-home-svc-filter]');
+    const homeSvcCards = document.querySelectorAll('[data-home-svc-card]');
+    if (homeFilterBtns.length > 0 && homeSvcCards.length > 0) {
+        homeFilterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-home-svc-filter');
+                homeFilterBtns.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+                homeSvcCards.forEach((card) => {
+                    const match = filter === 'all' || card.getAttribute('data-home-svc-card') === filter;
+                    if (match) {
+                        card.removeAttribute('hidden');
+                    } else {
+                        card.setAttribute('hidden', '');
+                    }
+                });
+            });
+        });
+    }
 });
 
 // 5. Appointment & Business Enquiry Modal
@@ -416,4 +440,28 @@ document.addEventListener("DOMContentLoaded", () => {
             if (submitBtn) submitBtn.disabled = false;
         }
     });
+
+    // Homepage 12-Service Category Filter
+    const homeFilterBtns = document.querySelectorAll('[data-home-svc-filter]');
+    const homeSvcCards = document.querySelectorAll('[data-home-svc-card]');
+    if (homeFilterBtns.length > 0 && homeSvcCards.length > 0) {
+        homeFilterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-home-svc-filter');
+                homeFilterBtns.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+                homeSvcCards.forEach((card) => {
+                    const match = filter === 'all' || card.getAttribute('data-home-svc-card') === filter;
+                    if (match) {
+                        card.removeAttribute('hidden');
+                    } else {
+                        card.setAttribute('hidden', '');
+                    }
+                });
+            });
+        });
+    }
 });
